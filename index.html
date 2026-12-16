@@ -159,6 +159,40 @@
 #hno4k .vwarn li::before{content:"⚠️ "}
 #hno4k .tipx{font-size:12.5px;color:var(--mute);margin-top:12px!important;padding:10px 12px;border-radius:14px;background:rgba(147,51,234,.08);border:1px solid var(--line)}
 #hno4k .tipx b{color:#fff;font-weight:600}
+#hno4k .vinfo.six{grid-template-columns:repeat(3,minmax(0,1fr))}
+#hno4k .vinfo{grid-template-columns:repeat(3,minmax(0,1fr))}
+#hno4k .score{display:flex;gap:14px;align-items:center;padding:14px;border-radius:18px;background:linear-gradient(160deg,rgba(109,40,217,.3),rgba(59,7,100,.2));border:1px solid rgba(192,132,252,.4)}
+#hno4k .sring{--p:0;flex:none;width:72px;height:72px;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(closest-side,#16111f 78%,transparent 80% 100%),conic-gradient(#c084fc calc(var(--p)*1%),rgba(255,255,255,.1) 0)}
+#hno4k .sring b{font-size:22px;font-weight:700;line-height:1}
+#hno4k .sring span{font-size:10px;color:var(--mute)}
+#hno4k .score h3{font-size:16px}
+#hno4k .after{font-size:12.5px;color:#6ee7b7;font-weight:600;margin-top:2px!important}
+#hno4k .sk{font-size:12px;color:var(--p3);margin:0}
+#hno4k .smart{margin-top:12px;padding:12px 14px;border-radius:16px;background:#0f0b17;border:1px solid var(--line)}
+#hno4k .smart ul{margin:6px 0 0;padding:0 16px 0 0}
+#hno4k .smart li{font-size:13px;line-height:1.8;color:#ddd6fe}
+#hno4k .smart b{color:#fff;font-weight:600}
+#hno4k .tgh{font-size:13px;font-weight:600;margin:16px 4px 6px!important}
+#hno4k .tg{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:#0f0b17;margin-bottom:8px;cursor:pointer;transition:.2s}
+#hno4k .tg>div{flex:1}
+#hno4k .tg strong{display:block;font-size:14.5px;font-weight:600}
+#hno4k .tg span{font-size:12px;color:var(--mute);font-weight:300}
+#hno4k .tg input{position:absolute;opacity:0;pointer-events:none}
+#hno4k .tg i{flex:none;width:46px;height:28px;border-radius:99px;background:#2c2140;position:relative;transition:.2s}
+#hno4k .tg i::after{content:"";position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
+#hno4k .tg.on{border-color:var(--p2);background:rgba(147,51,234,.08)}
+#hno4k .tg.on i{background:#9333ea}
+#hno4k .tg.on i::after{right:21px}
+#hno4k .tg.na{opacity:.45;cursor:not-allowed}
+#hno4k .tg.na span::after{content:" · مقطعك ما يحتاجه"}
+#hno4k .tg:focus-within{outline:2px solid var(--p3);outline-offset:2px}
+#hno4k .lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:-2px 0 8px}
+#hno4k .lv button{padding:10px;border-radius:99px;border:1px solid var(--line);background:#0f0b17;color:var(--ink);font-size:13px;cursor:pointer}
+#hno4k .lv button.on{background:var(--grad);border-color:transparent;color:#fff;font-weight:600}
+#hno4k .sum{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;align-items:center;margin-top:10px;padding:12px;border-radius:16px;border:1px dashed rgba(192,132,252,.45);font-size:13px;color:var(--mute)}
+#hno4k .sum b{width:100%;text-align:center;color:#fff;font-size:15px;font-weight:600}
+#hno4k .sum.fast{border-color:rgba(52,211,153,.5)}
+#hno4k .sum.fast b{color:#6ee7b7}
 #hno4k .modal{position:fixed;inset:0;background:rgba(6,3,12,.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;padding:16px;z-index:99999}
 #hno4k .modal .card{width:100%;max-width:440px;margin:0}
 #hno4k .x{float:left;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#0f0b17;cursor:pointer;color:var(--ink)}
@@ -209,9 +243,27 @@
   <!-- STEP 2 -->
   <section id="hnoS2" class="hide">
     <div class="card">
-      <div class="head"><div class="num">2</div><div><h2>اختر طريقة التجهيز</h2><p class="sub">كل طريقة تنتج ملف MP4 جاهز للرفع.</p></div></div>
-      <div id="hnoOpts"></div>
-      <button type="button" class="btn" id="hnoStart">ابدأ التجهيز</button>
+      <div class="head"><div class="num">2</div><div><h2>فحص الفيديو والإعدادات</h2><p class="sub">نحلّل مقطعك ونختار لك أفضل إعداد — وتقدر تغيّر أي شي.</p></div></div>
+      <div id="hnoAnalyzing" class="center">
+        <div class="ring"></div>
+        <p id="hnoAText" style="font-weight:500">جاري تجهيز المعالج…</p>
+        <div class="bar"><div id="hnoABar"></div></div>
+        <div class="small" id="hnoAPct"></div>
+      </div>
+      <div class="err" id="hnoErr2"></div>
+      <div id="hnoAnalysis" class="hide">
+        <div class="score"><div class="sring" id="hnoScore"><b id="hnoScoreN">0</b><span>/100</span></div><div><p class="sk">جاهزية مقطعك للتيك توك</p><h3 id="hnoScoreT"></h3><p class="after" id="hnoAfter"></p></div></div>
+        <div class="vinfo six" id="hnoInfo2"></div>
+        <div class="smart" id="hnoSmart"></div>
+        <p class="tgh">الإعدادات</p>
+        <label class="tg"><div><strong>تحويل لـ H.264</strong><span>الصيغة اللي يتعامل معها تيك توك بأقل مشاكل</span></div><input type="checkbox" id="tgH264"><i></i></label>
+        <label class="tg"><div><strong>تثبيت 60 فريم</strong><span>لمقاطع 120 فريم — تيك توك يعرض لحد 60</span></div><input type="checkbox" id="tgFps"><i></i></label>
+        <label class="tg"><div><strong>تصغير إلى 1080p</strong><span>لمقاطع 4K — تيك توك يعرض بحد أقصى 1080p</span></div><input type="checkbox" id="tgRes"><i></i></label>
+        <label class="tg"><div><strong>ضغط الحجم</strong><span>للمقاطع الطويلة أو الكبيرة</span></div><input type="checkbox" id="tgComp"><i></i></label>
+        <div class="lv hide" id="hnoLv"><button type="button" data-l="1">خفيف</button><button type="button" data-l="2">متوسط</button><button type="button" data-l="3">قوي</button></div>
+        <div class="sum" id="hnoSum"></div>
+      </div>
+      <button type="button" class="btn" id="hnoStart" disabled>ابدأ التجهيز</button>
       <button type="button" class="btn ghost" id="hnoBack">رجوع</button>
     </div>
   </section>
@@ -257,6 +309,7 @@
         </div>
         <p class="wn">رابط المتجر يطلع لك أول ما يجهز فيديوك — لا تطلع من الصفحة الحين.</p>
       </div>
+      <button type="button" class="btn hide" id="hnoRetry">ارجع للإعدادات</button>
       <button type="button" class="btn ghost" id="hnoCancel" style="width:auto;display:inline-block;padding:12px 28px">إلغاء العملية</button>
       <div id="hnoDone" class="hide">
         <div class="promo" id="hnoPromo">
@@ -268,7 +321,6 @@
         </div>
         <a class="btn" id="hnoDl" href="#">تنزيل الفيديو</a>
         <div class="vinfo" id="hnoInfo"></div>
-        <ul class="vwarn hide" id="hnoWarn"></ul>
         <div class="guide">
           <h3>ارفعه من المتصفح بوضع الكمبيوتر</h3>
           <p class="gsub">الرفع من موقع تيك توك بوضع الكمبيوتر يطلع بجودة أعلى عادةً من الرفع من التطبيق.</p>
@@ -318,22 +370,17 @@ var FF_URL='https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.
 var WORKER_URL='https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/umd/814.ffmpeg.js';
 var CORE='https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/esm';
 
-var METHODS=[
- {id:'orig',name:'جودة عالية — بدون إعادة ضغط',note:'⭐ مقترح للتيك توك',rec:1,desc:'يحافظ على الفيديو الأصلي بكامل جودته وحجمه، ويرتّب الملف للرفع. ثواني بس. الأفضل لفيديو مصدَّر بدقة 1080p و60 فريم وصيغة H.264.',
-  run:function(i){return [['-i',i,'-map','0:v:0','-map','0:a?','-c','copy','-video_track_timescale','60000','-movflags','+faststart','out.mp4']]}},
- {id:'compat',name:'تحويل للتوافق',note:'أبطأ',desc:'إذا الفيديو بصيغة HEVC أو رفض ينرفع: يحوّله إلى H.264 بدقة 1080p حتى 60 فريم. ينقص الحجم والجودة شوي.',
-  run:function(i){return [['-i',i,'-vf',"scale='if(gt(iw,ih),-2,1080)':'if(gt(iw,ih),1080,-2)'",'-fpsmax','60','-c:v','libx264','-profile:v','high','-preset','veryfast','-crf','14','-pix_fmt','yuv420p','-c:a','aac','-b:a','256k','-ar','48000','-movflags','+faststart','out.mp4']]}}
-];
-$('hnoOpts').innerHTML=METHODS.map(function(m,k){return '<label class="opt'+(k?'':' sel')+(m.rec?' rec':'')+'"><input type="radio" name="hnoM" value="'+m.id+'"'+(k?'':' checked')+'><div><strong>'+m.name+(m.note?'<em>'+m.note+'</em>':'')+'</strong><span>'+m.desc+'</span></div></label>'}).join('');
-$('hnoOpts').addEventListener('change',function(){root.querySelectorAll('.opt').forEach(function(o){o.classList.toggle('sel',o.querySelector('input').checked)})});
-
-var file=null,outURL=null,ff=null,loaded=false,tick=null,cancelled=false;
+var file=null,outURL=null,ff=null,loaded=false,tick=null,cancelled=false,info=null,inName='',written=false,level=2;
+var P={bar:'hnoABar',pct:'hnoAPct'};
+function setProg(w,t){$(P.bar).style.width=w;$(P.pct).textContent=t}
 function size(b){return b>1e9?(b/1e9).toFixed(2)+' GB':(b/1e6).toFixed(1)+' MB'}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function fmtDur(s){s=Math.round(s);return (s/60|0)+':'+String(s%60).padStart(2,'0')}
 function step(n){[1,2,3].forEach(function(k){$('hnoS'+k).classList.toggle('hide',k!==n);var d=$('hnoD'+k);d.classList.toggle('on',k===n);d.classList.toggle('ok',k<n);d.textContent=k<n?'✓':k});root.scrollIntoView({behavior:'smooth',block:'start'})}
+function resetFF(){try{ff&&ff.terminate()}catch(e){}loaded=false;written=false}
 function setFile(f){
   if(!f||!(/^video\//.test(f.type)||/\.(mov|mp4|m4v|webm|mkv|avi)$/i.test(f.name))){$('hnoErr1').textContent='هذا الملف ليس فيديو.';return}
-  file=f;$('hnoErr1').textContent='';
+  file=f;written=false;info=null;$('hnoErr1').textContent='';
   $('hnoFileBox').innerHTML='<div class="file"><video src="'+URL.createObjectURL(f)+'" muted playsinline preload="metadata"></video><div><strong>'+esc(f.name)+'</strong><small>'+size(f.size)+'</small></div></div>';
   $('hnoNext1').disabled=false;
 }
@@ -347,84 +394,146 @@ $('hnoUrlBtn').addEventListener('click',async function(){
   try{var r=await fetch(url);if(!r.ok)throw 0;var b=await r.blob();var name=new URL(url).pathname.split('/').pop()||'video.mp4';setFile(new File([b],name,{type:b.type||'video/mp4'}))}
   catch(e){$('hnoErr1').textContent='تعذّر جلب الرابط. غالباً الموقع لا يسمح بالتحميل من المتصفح — نزّل الملف واختره من جهازك.'}
 });
-$('hnoNext1').addEventListener('click',function(){step(2)});
-$('hnoBack').addEventListener('click',function(){step(1)});
 
 function loadScript(src){return new Promise(function(ok,no){if(window.FFmpegWASM)return ok();var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
 async function blobURL(url,type,label){
   var r=await fetch(url);var total=+r.headers.get('content-length')||0;var rd=r.body.getReader();var parts=[],got=0;
   for(;;){var x=await rd.read();if(x.done)break;parts.push(x.value);got+=x.value.length;
-    if(label){$('hnoPct').textContent=label+' '+size(got)+(total?' / '+size(total):'');if(total)$('hnoBar').style.width=(got/total*100)+'%'}}
+    if(label)setProg(total?(got/total*100)+'%':'30%',label+' '+size(got)+(total?' / '+size(total):''))}
   return URL.createObjectURL(new Blob(parts,{type:type}));
 }
 async function loadFF(){
   if(loaded)return;
   await loadScript(FF_URL);
   ff=new FFmpegWASM.FFmpeg();
-  ff.on('progress',function(p){var v=p.progress;if(v>=0&&v<=1){var n=Math.round(v*100);$('hnoBar').style.width=n+'%';$('hnoPct').textContent=n+'%'}});
-  await ff.load({classWorkerURL:await blobURL(WORKER_URL,'text/javascript'),coreURL:await blobURL(CORE+'/ffmpeg-core.js','text/javascript'),wasmURL:await blobURL(CORE+'/ffmpeg-core.wasm','application/wasm','تحميل المعالج')});
+  ff.on('progress',function(p){var v=p.progress;if(v>=0&&v<=1){var n=Math.round(v*100);setProg(n+'%',n+'%')}});
+  await ff.load({classWorkerURL:await blobURL(WORKER_URL,'text/javascript'),coreURL:await blobURL(CORE+'/ffmpeg-core.js','text/javascript'),wasmURL:await blobURL(CORE+'/ffmpeg-core.wasm','application/wasm','تحميل المعالج (أول مرة بس)')});
   loaded=true;
 }
 async function probe(name){
   var lines=[];var h=function(e){lines.push(e.message)};ff.on('log',h);
   try{await ff.exec(['-hide_banner','-i',name])}catch(e){}
   try{ff.off('log',h)}catch(e){}
-  var t=lines.join('\n'),v=(t.match(/Video: ([^\n]+)/)||[])[1]||'';
-  var codec=(v.match(/^(\w+)/)||[])[1]||'';var res=v.match(/(\d{3,5})x(\d{3,5})/);var fps=parseFloat((v.match(/([\d.]+) fps/)||[])[1]||0);
-  var br=parseInt((t.match(/bitrate: (\d+) kb\/s/)||[])[1]||0,10);var hdr=/bt2020|arib-std-b67|smpte2084/.test(v);
-  return {codec:codec,w:res?+res[1]:0,h:res?+res[2]:0,fps:fps,br:br,hdr:hdr,audio:/Audio:/.test(t)};
+  var t=lines.join('\n'),v=(t.match(/Video: ([^\n]+)/)||[])[1]||'',a=(t.match(/Audio: (\w+)/)||[])[1]||'';
+  var d=t.match(/Duration: (\d+):(\d+):([\d.]+)/);var res=v.match(/(\d{3,5})x(\d{3,5})/);
+  return {codec:(v.match(/^(\w+)/)||[])[1]||'',w:res?+res[1]:0,h:res?+res[2]:0,fps:parseFloat((v.match(/([\d.]+) fps/)||[])[1]||0),
+    br:parseInt((t.match(/bitrate: (\d+) kb\/s/)||[])[1]||0,10),hdr:/bt2020|arib-std-b67|smpte2084/.test(v),audio:a,
+    dur:d?(+d[1])*3600+(+d[2])*60+parseFloat(d[3]):0};
 }
-function showInfo(i,mid){
-  var short=Math.min(i.w,i.h),cells=[
-    ['الدقة',short?short+'p':'—',short>=1080],
-    ['الفريمات',i.fps?Math.round(i.fps)+' fps':'—',i.fps>=50],
-    ['الترميز',i.codec==='h264'?'H.264':i.codec==='hevc'?'HEVC':(i.codec||'—').toUpperCase(),i.codec==='h264'],
-    ['البت ريت',i.br?(i.br/1000).toFixed(1)+' Mbps':'—',true]];
-  $('hnoInfo').innerHTML=cells.map(function(c){return '<div class="'+(c[2]?'ok':'warn')+'"><b>'+esc(c[1])+'</b><span>'+c[0]+'</span></div>'}).join('');
-  var w=[];
-  if(mid==='orig'&&i.codec==='hevc')w.push('الفيديو بصيغة HEVC — لو ما طلع واضح، صدّره من CapCut بصيغة H.264 أو جرّب "تحويل للتوافق".');
-  if(i.fps&&i.fps<50)w.push('الفيديو '+Math.round(i.fps)+' فريم — للنعومة صوّر أو صدّر بـ 60 فريم.');
-  if(short&&short<1080)w.push('دقة الفيديو أقل من 1080p — صدّره بدقة 1080p على الأقل.');
-  if(i.hdr)w.push('الفيديو HDR — ممكن تطلع ألوانه باهتة في تيك توك. طفّ "فيديو HDR" من إعدادات الكاميرا.');
-  if(!i.audio)w.push('الفيديو بدون صوت — أضف الصوت قبل التجهيز، مو داخل تيك توك.');
-  $('hnoWarn').innerHTML=w.map(function(x){return '<li>'+esc(x)+'</li>'}).join('');
-  $('hnoWarn').classList.toggle('hide',!w.length);
+
+/* ---------- STEP 2: analysis ---------- */
+var LEVELS={1:{n:'خفيف',f:.7,min:8000},2:{n:'متوسط',f:.45,min:6000},3:{n:'قوي',f:.25,min:3500}};
+var WEB_LIMIT=500e6;
+$('hnoNext1').addEventListener('click',async function(){
+  step(2);$('hnoAnalysis').classList.add('hide');$('hnoAnalyzing').classList.remove('hide');$('hnoStart').disabled=true;$('hnoErr2').textContent='';
+  P={bar:'hnoABar',pct:'hnoAPct'};setProg('0%','');
+  try{
+    $('hnoAText').textContent='جاري تجهيز المعالج…';await loadFF();
+    if(!written){$('hnoAText').textContent='جاري قراءة الفيديو…';setProg('100%','');
+      var ext=(file.name.match(/\.[a-z0-9]+$/i)||['.mp4'])[0].toLowerCase();inName='in'+ext;
+      await ff.writeFile(inName,new Uint8Array(await file.arrayBuffer()));written=true;
+      $('hnoAText').textContent='جاري فحص الفيديو…';info=await probe(inName);}
+    renderAnalysis();
+  }catch(e){console.error(e);resetFF();$('hnoAnalyzing').classList.add('hide');$('hnoErr2').textContent='ما قدرنا نقرأ الفيديو. تأكد من النت (أول مرة يحمّل المعالج) أو جرّب فيديو أصغر، ثم ارجع وحاول مرة ثانية.'}
+});
+$('hnoBack').addEventListener('click',function(){step(1)});
+
+function score(i){var s=0,short=Math.min(i.w,i.h);
+  if(i.codec==='h264')s+=25;else if(i.codec==='hevc')s+=10;
+  if(i.fps>=50&&i.fps<=61)s+=25;else if(i.fps>61)s+=15;else if(i.fps>=29)s+=12;
+  if(short>=1080)s+=25;else if(short>=720)s+=12;
+  if(!i.hdr)s+=15;if(i.audio)s+=10;return s}
+function renderAnalysis(){
+  var i=info,short=Math.min(i.w,i.h),codecName=i.codec==='h264'?'H.264':i.codec==='hevc'?'HEVC':(i.codec||'—').toUpperCase();
+  var cells=[['الحجم',size(file.size),file.size<WEB_LIMIT],['المدة',i.dur?fmtDur(i.dur):'—',true],['الدقة',short?short+'p':'—',short>=1080],
+    ['الفريمات',i.fps?Math.round(i.fps)+' fps':'—',i.fps>=50],['الترميز',codecName,i.codec==='h264'],['البت ريت',i.br?(i.br/1000).toFixed(1)+' Mbps':'—',true]];
+  $('hnoInfo2').innerHTML=cells.map(function(c){return '<div class="'+(c[2]?'ok':'warn')+'"><b>'+esc(c[1])+'</b><span>'+c[0]+'</span></div>'}).join('');
+  var sc=score(i);$('hnoScore').style.setProperty('--p',sc);$('hnoScoreN').textContent=sc;
+  $('hnoScoreT').textContent=sc>=85?'مقطعك جاهز للتيك توك 🔥':sc>=60?'جيد — فيه شي نقدر نحسّنه':'يحتاج تجهيز قبل الرفع';
+  // smart defaults
+  var need={h264:i.codec!=='h264'&&!!i.codec,fps:i.fps>61,res:short>1080,comp:file.size>=WEB_LIMIT*.9};
+  setT('tgH264',need.h264,!!i.codec&&i.codec!=='h264');setT('tgFps',need.fps,i.fps>61);setT('tgRes',need.res,short>1080);setT('tgComp',need.comp,true);
+  level=file.size>=WEB_LIMIT*1.6?3:2;pickLevel(level);
+  var tips=[];
+  if(need.h264)tips.push('فعّلنا <b>تحويل لـ H.264</b> لأن مقطعك HEVC.');
+  if(need.fps)tips.push('فعّلنا <b>60 فريم</b> لأن تيك توك ما يعرض أكثر من 60.');
+  if(need.res)tips.push('فعّلنا <b>تصغير لـ 1080p</b> لأن تيك توك يعرض بحد أقصى 1080p.');
+  if(need.comp)tips.push('فعّلنا <b>ضغط الحجم</b> لأن موقع تيك توك يقبل لحد 500 ميجا تقريباً.');
+  if(!tips.length)tips.push('مقطعك ممتاز — نرفعه <b>بدون إعادة ضغط</b> عشان تبقى جودته كاملة.');
+  if(i.fps&&i.fps<50)tips.push('مقطعك '+Math.round(i.fps)+' فريم — للنعومة صدّره من CapCut بـ 60.');
+  if(short&&short<1080)tips.push('دقته أقل من 1080p — صدّره بدقة أعلى لو تقدر.');
+  if(i.hdr)tips.push('المقطع HDR — ممكن تطلع ألوانه باهتة. طفّ "فيديو HDR" من إعدادات الكاميرا.');
+  $('hnoSmart').innerHTML='<p class="sk">🧠 التوصية الذكية</p><ul>'+tips.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>';
+  $('hnoAnalyzing').classList.add('hide');$('hnoAnalysis').classList.remove('hide');$('hnoStart').disabled=false;updateSum();
+}
+function setT(id,on,applicable){var r=$(id).closest('.tg');$(id).checked=on;$(id).disabled=!applicable;r.classList.toggle('na',!applicable);r.classList.toggle('on',on)}
+function pickLevel(n){level=n;root.querySelectorAll('.lv button').forEach(function(b){b.classList.toggle('on',+b.dataset.l===n)})}
+root.querySelectorAll('.tg input').forEach(function(x){x.addEventListener('change',function(){x.closest('.tg').classList.toggle('on',x.checked);updateSum()})});
+root.querySelectorAll('.lv button').forEach(function(b){b.addEventListener('click',function(){pickLevel(+b.dataset.l);if(!$('tgComp').checked){$('tgComp').checked=true;$('tgComp').closest('.tg').classList.add('on')}updateSum()})});
+function plan(){
+  var i=info,o={h264:$('tgH264').checked,fps:$('tgFps').checked,res:$('tgRes').checked,comp:$('tgComp').checked};
+  o.encode=o.h264||o.fps||o.res||o.comp;
+  var vbr=Math.max((i.br||8000)-256,1500);
+  if(o.res){var short=Math.min(i.w,i.h);vbr=vbr*Math.min(1,(1080*1080)/(short*short))*1.6}
+  if(o.fps&&i.fps>61)vbr=vbr*.7;
+  if(o.comp){var L=LEVELS[level];vbr=Math.min(vbr,Math.max(vbr*L.f,L.min));if(vbr>=(i.br||8000))vbr=(i.br||8000)*L.f}
+  o.vbr=Math.round(vbr);o.est=o.encode?(o.vbr+256)*1000/8*(i.dur||0):file.size;
+  return o;
+}
+function updateSum(){
+  var o=plan();
+  $('hnoLv').classList.toggle('hide',!$('tgComp').checked);
+  $('hnoSum').innerHTML=o.encode
+    ?'<b>إعادة ترميز ذكية</b><span>الحجم المتوقع ≈ <bdi>'+(info.dur?size(o.est):'—')+'</bdi></span><span>الوقت: تقريباً '+(info.dur?Math.max(1,Math.round(info.dur*2/60))+'–'+Math.max(2,Math.round(info.dur*4/60))+' دقيقة':'دقايق')+'</span>'
+    :'<b>بدون إعادة ضغط ⚡</b><span>الحجم ≈ <bdi>'+size(file.size)+'</bdi> (نفس الأصلي)</span><span>الوقت: ثواني</span>';
+  $('hnoSum').classList.toggle('fast',!o.encode);
+  var after=Object.assign({},info);if($('tgH264').checked)after.codec='h264';if($('tgFps').checked)after.fps=60;
+  var a=score(after),b=score(info);$('hnoAfter').textContent=a>b?'بعد التجهيز: '+a+'/100 ↑':'';
+}
+function buildArgs(o){
+  if(!o.encode)return ['-i',inName,'-map','0:v:0','-map','0:a?','-c','copy','-video_track_timescale','60000','-movflags','+faststart','out.mp4'];
+  var vf=[];if(o.res)vf.push("scale='if(gt(iw,ih),-2,1080)':'if(gt(iw,ih),1080,-2)':flags=lanczos");if(o.fps)vf.push('fps=60');
+  var a=['-i',inName,'-map','0:v:0','-map','0:a?'];if(vf.length)a.push('-vf',vf.join(','));
+  a.push('-c:v','libx264','-profile:v','high','-preset','veryfast','-pix_fmt','yuv420p');
+  if(o.comp)a.push('-b:v',o.vbr+'k','-maxrate',Math.round(o.vbr*1.4)+'k','-bufsize',(o.vbr*2)+'k');else a.push('-crf','15');
+  if(info.audio==='aac')a.push('-c:a','copy');else a.push('-c:a','aac','-b:a','256k','-ar','48000');
+  a.push('-movflags','+faststart','out.mp4');return a;
 }
 function ui(stage,title){$('hnoStage').textContent=stage;$('hnoTitle').textContent=title}
 
+/* ---------- STEP 3: process ---------- */
 $('hnoStart').addEventListener('click',async function(){
-  var sel=root.querySelector('input[name=hnoM]:checked').value;var m=METHODS.filter(function(x){return x.id===sel})[0];
-  step(3);cancelled=false;
-  $('hnoDone').classList.add('hide');$('hnoWait').classList.remove('hide');startSlides();var tk=$('hnoTicker');tk.classList.add('off');tk.querySelector('.tk-go').textContent='بعد التجهيز';$('hnoCancel').classList.remove('hide');$('hnoRing').classList.remove('hide');
-  $('hnoErr3').textContent='';$('hnoBar').style.width='0';$('hnoPct').textContent='0%';$('hnoHint').textContent='اترك هذه الصفحة مفتوحة حتى يصبح الفيديو جاهزاً.';
+  if(!info||!written)return;
+  var o=plan();step(3);cancelled=false;P={bar:'hnoBar',pct:'hnoPct'};
+  $('hnoDone').classList.add('hide');$('hnoWait').classList.toggle('hide',!o.encode);if(o.encode)startSlides();
+  var tk=$('hnoTicker');tk.classList.add('off');tk.querySelector('.tk-go').textContent='بعد التجهيز';
+  $('hnoCancel').classList.remove('hide');$('hnoRing').classList.remove('hide');
+  $('hnoErr3').textContent='';setProg('0%','0%');$('hnoHint').textContent='اترك هذه الصفحة مفتوحة حتى يصبح الفيديو جاهزاً.';
   var t0=Date.now();clearInterval(tick);
   tick=setInterval(function(){var s=(Date.now()-t0)/1000|0;$('hnoTimer').textContent=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},500);
   try{
-    ui('تجهيز','جاري تحضير المعالج');await loadFF();if(cancelled)return;
-    var ext=(file.name.match(/\.[a-z0-9]+$/i)||['.mp4'])[0].toLowerCase();var inName='in'+ext;
-    ui('قراءة','جاري قراءة الفيديو');
-    await ff.writeFile(inName,new Uint8Array(await file.arrayBuffer()));
-    var info=await probe(inName);
-    ui('معالجة',m.name);$('hnoPct').textContent='0%';
-    var cmds=m.run(inName);
-    for(var i=0;i<cmds.length;i++){var code=await ff.exec(cmds[i]);if(cancelled)return;if(code!==0)throw new Error('ffmpeg '+code)}
-    var data=await ff.readFile('out.mp4');
-    try{await ff.deleteFile(inName);await ff.deleteFile('out.mp4');}catch(e){}
+    ui('معالجة',o.encode?'إعادة ترميز ذكية':'تجهيز بدون إعادة ضغط');
+    var code=await ff.exec(buildArgs(o));if(cancelled)return;if(code!==0)throw new Error('ffmpeg '+code);
+    var data=await ff.readFile('out.mp4');try{await ff.deleteFile('out.mp4')}catch(e){}
     if(outURL)URL.revokeObjectURL(outURL);
     outURL=URL.createObjectURL(new Blob([data.buffer],{type:'video/mp4'}));
     $('hnoDl').href=outURL;$('hnoDl').download=file.name.replace(/\.[^.]+$/,'')+'_hno4k.mp4';
-    clearInterval(tick);$('hnoBar').style.width='100%';$('hnoPct').textContent='100% — '+size(data.length);
-    showInfo(info,m.id);ui('اكتمل','الفيديو جاهز');$('hnoHint').textContent='نزّله، ثم ارفعه من تيك توك ستوديو في المتصفح — الخطوات تحت.';
-    $('hnoRing').classList.add('hide');$('hnoCancel').classList.add('hide');$('hnoDone').classList.remove('hide');$('hnoWait').classList.add('hide');stopSlides();var tk2=$('hnoTicker');tk2.classList.remove('off');tk2.querySelector('.tk-go').textContent='شوفها ←';
+    clearInterval(tick);setProg('100%','100%');
+    $('hnoInfo').innerHTML='<div><b>'+size(file.size)+'</b><span>قبل</span></div><div class="ok"><b>'+size(data.length)+'</b><span>بعد</span></div><div><b>'+(o.encode?'ترميز':'بدون ضغط')+'</b><span>الطريقة</span></div>';
+    ui('اكتمل','الفيديو جاهز');$('hnoHint').textContent='نزّله، ثم ارفعه من تيك توك ستوديو في المتصفح — الخطوات تحت.';
+    $('hnoRing').classList.add('hide');$('hnoCancel').classList.add('hide');$('hnoDone').classList.remove('hide');$('hnoWait').classList.add('hide');stopSlides();
+    tk.classList.remove('off');tk.querySelector('.tk-go').textContent='شوفها ←';
     $('hnoDl').click();
   }catch(e){
-    if(cancelled)return;clearInterval(tick);stopSlides();$('hnoWait').classList.add('hide');$('hnoTicker').classList.remove('off');$('hnoTicker').querySelector('.tk-go').textContent='شوفها ←';$('hnoRing').classList.add('hide');ui('خطأ','تعذّرت المعالجة');
-    $('hnoErr3').textContent='جرّب طريقة أخرى أو ملفاً أصغر. ملفات 4K الطويلة قد تتجاوز ذاكرة المتصفح على الجوال.';console.error(e);
+    if(cancelled)return;console.error(e);clearInterval(tick);stopSlides();$('hnoWait').classList.add('hide');tk.classList.remove('off');tk.querySelector('.tk-go').textContent='شوفها ←';
+    $('hnoRing').classList.add('hide');ui('خطأ','تعذّرت المعالجة');resetFF();
+    $('hnoErr3').textContent='غالباً الملف كبير على ذاكرة الجوال. ارجع وفعّل "ضغط الحجم" أو جرّب مقطع أقصر.';
+    $('hnoCancel').classList.add('hide');$('hnoRetry').classList.remove('hide');
   }
 });
-$('hnoCancel').addEventListener('click',function(){cancelled=true;stopSlides();$('hnoTicker').classList.remove('off');$('hnoTicker').querySelector('.tk-go').textContent='شوفها ←';clearInterval(tick);try{ff&&ff.terminate()}catch(e){}loaded=false;step(2)});
-$('hnoAgain').addEventListener('click',function(){file=null;$('hnoFileBox').innerHTML='';$('hnoFile').value='';$('hnoNext1').disabled=true;step(1)});
-
+$('hnoRetry').addEventListener('click',function(){$('hnoRetry').classList.add('hide');$('hnoNext1').click()});
+$('hnoCancel').addEventListener('click',function(){cancelled=true;stopSlides();var tk=$('hnoTicker');tk.classList.remove('off');tk.querySelector('.tk-go').textContent='شوفها ←';clearInterval(tick);resetFF();$('hnoNext1').click()});
+$('hnoAgain').addEventListener('click',function(){file=null;info=null;$('hnoFileBox').innerHTML='';$('hnoFile').value='';$('hnoNext1').disabled=true;try{written&&ff.deleteFile(inName)}catch(e){}written=false;step(1)});
 
 })();
 </script>
