@@ -132,6 +132,15 @@
 #hno4k .feats{display:flex;flex-wrap:wrap;gap:5px}
 #hno4k .feats span{font-size:12px;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.08);color:#e9d5ff}
 #hno4k .more{text-align:center;font-size:13px;color:var(--p3);margin-top:6px!important;font-weight:500}
+#hno4k .guide{margin:14px 0 4px;padding:18px 16px;border-radius:20px;background:#0f0b17;border:1px solid var(--line);text-align:right}
+#hno4k .guide h3{font-size:16px;text-align:center}
+#hno4k .gsub{font-size:12.5px;color:var(--mute);text-align:center;margin-top:4px!important;font-weight:300}
+#hno4k .guide ol{list-style:none;counter-reset:g;padding:0;margin:14px 0 0}
+#hno4k .guide li{counter-increment:g;position:relative;padding:8px 38px 8px 0;font-size:13.5px;line-height:1.7;border-bottom:1px dashed var(--line)}
+#hno4k .guide li:last-child{border-bottom:0}
+#hno4k .guide li::before{content:counter(g);position:absolute;right:0;top:8px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;background:rgba(147,51,234,.2);color:var(--p3)}
+#hno4k .guide b{color:#fff;font-weight:600}
+#hno4k .gtip{font-size:12px;color:var(--mute);text-align:center;margin-top:8px!important}
 #hno4k .modal{position:fixed;inset:0;background:rgba(6,3,12,.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;padding:16px;z-index:99999}
 #hno4k .modal .card{width:100%;max-width:440px;margin:0}
 #hno4k .x{float:left;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#0f0b17;cursor:pointer;color:var(--ink)}
@@ -239,6 +248,18 @@
           <a class="btn" href="https://1hno.com/تطبيقات-البلس/page-1793439814?ref=hno4k">شوف تطبيقات البلس</a>
         </div>
         <a class="btn" id="hnoDl" href="#">تنزيل الفيديو</a>
+        <div class="guide">
+          <h3>ارفعه من المتصفح بوضع الكمبيوتر</h3>
+          <p class="gsub">الرفع من موقع تيك توك بوضع الكمبيوتر يطلع بجودة أعلى عادةً من الرفع من التطبيق.</p>
+          <ol>
+            <li><b>نزّل الفيديو</b> واحفظه في "الملفات" أو الصور.</li>
+            <li><b>افتح تيك توك ستوديو</b> من الزر تحت، في سفاري مو في التطبيق.</li>
+            <li>اضغط <b>aA</b> في شريط العنوان ← <b>طلب موقع سطح المكتب</b>، وسجّل دخولك.</li>
+            <li>اضغط <b>حدد الفيديو</b>، اختر الملف، وانشر.</li>
+          </ol>
+          <a class="btn ghost" href="https://www.tiktok.com/tiktokstudio/upload" target="_blank" rel="noopener">افتح تيك توك ستوديو</a>
+          <p class="gtip">لو فتح لك تطبيق تيك توك بدل الموقع: اضغط مطوّلاً على الزر واختر "فتح في علامة تبويب جديدة".</p>
+        </div>
         <button type="button" class="btn ghost" id="hnoThumbOpen">اختيار صورة مصغّرة</button>
         <a class="btn share" id="hnoShareDone" href="#">عجبتك؟ أرسلها لصاحبك على واتساب</a>
         <button type="button" class="btn ghost" id="hnoAgain">تجهيز فيديو آخر</button>
@@ -365,7 +386,7 @@ $('hnoStart').addEventListener('click',async function(){
     outURL=URL.createObjectURL(new Blob([data.buffer],{type:'video/mp4'}));
     $('hnoDl').href=outURL;$('hnoDl').download=file.name.replace(/\.[^.]+$/,'')+'_hno4k.mp4';
     clearInterval(tick);$('hnoBar').style.width='100%';$('hnoPct').textContent='100% — '+size(data.length);
-    ui('اكتمل','الفيديو جاهز');$('hnoHint').textContent='اضغط تنزيل لحفظ الملف ثم ارفعه.';
+    ui('اكتمل','الفيديو جاهز');$('hnoHint').textContent='نزّله، ثم ارفعه من تيك توك ستوديو في المتصفح — الخطوات تحت.';
     $('hnoRing').classList.add('hide');$('hnoCancel').classList.add('hide');$('hnoDone').classList.remove('hide');$('hnoWait').classList.add('hide');stopSlides();var tk2=$('hnoTicker');tk2.classList.remove('off');tk2.querySelector('.tk-go').textContent='شوفها ←';
     $('hnoDl').click();$('hnoAsk').classList.remove('hide');
   }catch(e){
