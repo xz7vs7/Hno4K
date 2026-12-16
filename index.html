@@ -141,6 +141,8 @@
 #hno4k .guide li::before{content:counter(g);position:absolute;right:0;top:8px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;background:rgba(147,51,234,.2);color:var(--p3)}
 #hno4k .guide b{color:#fff;font-weight:600}
 #hno4k .gtip{font-size:12px;color:var(--mute);text-align:center;margin-top:8px!important}
+#hno4k .gurl{direction:ltr;text-align:center;font-size:13px;color:var(--p3);margin-top:8px!important;user-select:all;-webkit-user-select:all}
+#hno4k #hnoCopy.ok{border-color:#22c55e;color:#4ade80}
 #hno4k .modal{position:fixed;inset:0;background:rgba(6,3,12,.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;padding:16px;z-index:99999}
 #hno4k .modal .card{width:100%;max-width:440px;margin:0}
 #hno4k .x{float:left;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#0f0b17;cursor:pointer;color:var(--ink)}
@@ -252,13 +254,14 @@
           <h3>ارفعه من المتصفح بوضع الكمبيوتر</h3>
           <p class="gsub">الرفع من موقع تيك توك بوضع الكمبيوتر يطلع بجودة أعلى عادةً من الرفع من التطبيق.</p>
           <ol>
-            <li><b>نزّل الفيديو</b> واحفظه في "الملفات" أو الصور.</li>
-            <li><b>افتح تيك توك ستوديو</b> من الزر تحت، في سفاري مو في التطبيق.</li>
+            <li><b>نزّل الفيديو</b> واحفظه في <b>"الملفات"</b> — مو في الصور، عشان ما ينضغط.</li>
+            <li>اضغط <b>انسخ رابط الرفع</b> تحت، وافتح <b>تبويب جديد في سفاري</b> والصق الرابط في شريط العنوان.</li>
             <li>اضغط <b>aA</b> في شريط العنوان ← <b>طلب موقع سطح المكتب</b>، وسجّل دخولك.</li>
-            <li>اضغط <b>حدد الفيديو</b>، اختر الملف، وانشر.</li>
+            <li>اضغط <b>حدد الفيديو</b> ← <b>تصفّح</b>، واختر الملف من "الملفات"، وانشر.</li>
           </ol>
-          <a class="btn ghost" href="https://www.tiktok.com/tiktokstudio/upload" target="_blank" rel="noopener">افتح تيك توك ستوديو</a>
-          <p class="gtip">لو فتح لك تطبيق تيك توك بدل الموقع: اضغط مطوّلاً على الزر واختر "فتح في علامة تبويب جديدة".</p>
+          <button type="button" class="btn ghost" id="hnoCopy">انسخ رابط الرفع</button>
+          <p class="gurl" id="hnoUrlTxt">tiktok.com/tiktokstudio/upload</p>
+          <p class="gtip">ليش ننسخ الرابط؟ لأن الضغط على رابط تيك توك يفتح التطبيق تلقائياً، أما الرابط اللي تلصقه بنفسك في سفاري يفتح الموقع.</p>
         </div>
         <button type="button" class="btn ghost" id="hnoThumbOpen">اختيار صورة مصغّرة</button>
         <a class="btn share" id="hnoShareDone" href="#">عجبتك؟ أرسلها لصاحبك على واتساب</a>
@@ -302,6 +305,10 @@ var $=function(id){return document.getElementById(id)};
 var TOOL_URL='https://xz7vs7.github.io/Hno4K/';
 var waLink='https://wa.me/?text='+encodeURIComponent('جرّب أداة هنو ستور المجانية — ترفع فيديوهاتك على تيك توك بجودة أعلى، والمعالجة داخل جوالك 👇\n'+TOOL_URL);
 $('hnoShareTop').href=waLink;$('hnoShareDone').href=waLink;
+$('hnoCopy').addEventListener('click',function(){var u='https://www.tiktok.com/tiktokstudio/upload',b=this;
+  function done(){b.textContent='تم النسخ ✓ الصقه في تبويب جديد';b.classList.add('ok');setTimeout(function(){b.textContent='انسخ رابط الرفع';b.classList.remove('ok')},4000)}
+  function fallback(){var t=document.createElement('textarea');t.value=u;t.setAttribute('readonly','');t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();t.setSelectionRange(0,999);try{document.execCommand('copy');done()}catch(e){b.textContent='اضغط مطوّلاً على الرابط تحت وانسخه'}t.remove()}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,fallback)}else fallback();});
 var sl=$('hnoSlides'),dots=$('hnoDots').children,si=0,stimer=null;
 function goSlide(i){si=(i+sl.children.length)%sl.children.length;sl.scrollTo({left:-si*sl.clientWidth*(getComputedStyle(sl).direction==='rtl'?1:-1),behavior:'smooth'});}
 sl.addEventListener('scroll',function(){var i=Math.round(Math.abs(sl.scrollLeft)/sl.clientWidth);for(var k=0;k<dots.length;k++)dots[k].classList.toggle('on',k===i);si=i});
