@@ -109,6 +109,21 @@
 #hno4k .tk-track span{font-size:13px;font-weight:500;white-space:nowrap}
 #hno4k .tk-track i{font-style:normal;color:#e9d5ff;font-size:10px}
 @keyframes hnoGlow{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
+#hno4k .slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:10px -4px 0}
+#hno4k .slides::-webkit-scrollbar{display:none}
+#hno4k .sl{flex:0 0 100%;scroll-snap-align:center;padding:4px 8px;min-height:132px;display:flex;flex-direction:column;justify-content:center}
+#hno4k .sl h3{font-size:17px;margin-bottom:6px}
+#hno4k .sl p{font-size:13.5px;color:#ddd6fe;line-height:1.8}
+#hno4k .sl ul{list-style:none;padding:0;margin:4px 0 0;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+#hno4k .sl li{font-size:13px;padding:5px 12px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15)}
+#hno4k .stars{color:#fbbf24!important;font-size:18px!important;letter-spacing:4px;margin:0 0 4px!important}
+#hno4k .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+#hno4k .stats div{padding:10px 4px;border-radius:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15)}
+#hno4k .stats b{display:block;font-size:17px;font-weight:700;color:#fff;unicode-bidi:plaintext}
+#hno4k .stats span{font-size:12px;color:#e9d5ff}
+#hno4k .sdots{display:flex;gap:6px;justify-content:center;margin-top:8px}
+#hno4k .sdots i{width:6px;height:6px;border-radius:99px;background:rgba(255,255,255,.25);transition:.3s}
+#hno4k .sdots i.on{width:18px;background:var(--p3)}
 #hno4k .modal{position:fixed;inset:0;background:rgba(6,3,12,.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;padding:16px;z-index:99999}
 #hno4k .modal .card{width:100%;max-width:440px;margin:0}
 #hno4k .x{float:left;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#0f0b17;cursor:pointer;color:var(--ink)}
@@ -118,7 +133,7 @@
 
   <a class="ticker" id="hnoTicker" href="https://1hno.com/تطبيقات-البلس/page-1793439814?ref=hno4k">
     <b class="tk-tag">تطبيقات بلس</b>
-    <div class="tk-view"><div class="tk-track"><span>سناب بلس</span><i>✦</i><span>انستا بلس</span><i>✦</i><span>تيك توك بلس</span><i>✦</i><span>واتساب بلس</span><i>✦</i><span>يوتيوب بلس</span><i>✦</i><span>X بلس</span><i>✦</i><span>+11,000 تطبيق</span><i>✦</i><span>سناب بلس</span><i>✦</i><span>انستا بلس</span><i>✦</i><span>تيك توك بلس</span><i>✦</i><span>واتساب بلس</span><i>✦</i><span>يوتيوب بلس</span><i>✦</i><span>X بلس</span><i>✦</i><span>+11,000 تطبيق</span><i>✦</i></div></div>
+    <div class="tk-view"><div class="tk-track"><span>سناب بلس</span><i>✦</i><span>انستا بلس</span><i>✦</i><span>تيك توك بلس</span><i>✦</i><span>واتساب بلس</span><i>✦</i><span>يوتيوب بلس</span><i>✦</i><span>X بلس</span><i>✦</i><span><bdi dir="ltr">+11,000</bdi> تطبيق</span><i>✦</i><span>سناب بلس</span><i>✦</i><span>انستا بلس</span><i>✦</i><span>تيك توك بلس</span><i>✦</i><span>واتساب بلس</span><i>✦</i><span>يوتيوب بلس</span><i>✦</i><span>X بلس</span><i>✦</i><span><bdi dir="ltr">+11,000</bdi> تطبيق</span><i>✦</i></div></div>
     <b class="tk-go">شوفها ←</b>
   </a>
   <div class="eyebrow">HNO · 4K</div>
@@ -178,18 +193,36 @@
       <div class="small" id="hnoPct">0%</div>
       <div class="err" id="hnoErr3"></div>
       <div class="wait" id="hnoWait">
-        <p class="pk">وأنت تنتظر 👀</p>
-        <h3>تطبيقات بلس للآيفون من هنو ستور</h3>
-        <div class="chips"><div class="track"><span>سناب بلس</span><span>انستا بلس</span><span>تيك توك بلس</span><span>واتساب بلس</span><span>يوتيوب بلس</span><span>X بلس</span><span>سناب بلس</span><span>انستا بلس</span><span>تيك توك بلس</span><span>واتساب بلس</span><span>يوتيوب بلس</span><span>X بلس</span></div></div>
+        <p class="pk">وأنت تنتظر 👀 تعرّف على هنو ستور</p>
+        <div class="slides" id="hnoSlides">
+          <div class="sl">
+            <h3>وش هي تطبيقات البلس؟</h3>
+            <p>نسخ معدّلة من تطبيقاتك المفضلة بمزايا ما تلقاها في الأصلية — تشتغل على الآيفون بدون جلبريك.</p>
+          </div>
+          <div class="sl">
+            <h3>سناب بلس 👻</h3>
+            <ul><li>حفظ القصص والفيديوهات</li><li>مغيّر الصوت</li><li>تشوف المحادثات المحذوفة</li></ul>
+          </div>
+          <div class="sl">
+            <h3>ليش هنو ستور؟</h3>
+            <div class="stats"><div><b><bdi dir="ltr">+11,000</bdi></b><span>تطبيق</span></div><div><b>10 ثوانٍ</b><span>للتفعيل</span></div><div><b>بدون</b><span>جلبريك</span></div></div>
+          </div>
+          <div class="sl">
+            <h3><bdi dir="ltr">+10,000</bdi> تقييم من عملائنا</h3>
+            <p class="stars">★★★★★</p>
+            <p>أقوى متجر تطبيقات معدّلة — وضمان طول مدة اشتراكك.</p>
+          </div>
+        </div>
+        <div class="sdots" id="hnoDots"><i class="on"></i><i></i><i></i><i></i></div>
         <p class="wn">رابط المتجر يطلع لك أول ما يجهز فيديوك — لا تطلع من الصفحة الحين.</p>
       </div>
       <button type="button" class="btn ghost" id="hnoCancel" style="width:auto;display:inline-block;padding:12px 28px">إلغاء العملية</button>
       <div id="hnoDone" class="hide">
         <div class="promo" id="hnoPromo">
-          <p class="pk">🎁 هدية من هنو ستور</p>
-          <h3>تبي سناب وانستا وتيك توك بمزايا أكثر؟</h3>
-          <div class="chips"><div class="track"><span>سناب بلس</span><span>انستا بلس</span><span>تيك توك بلس</span><span>واتساب بلس</span><span>يوتيوب بلس</span><span>X بلس</span><span>سناب بلس</span><span>انستا بلس</span><span>تيك توك بلس</span><span>واتساب بلس</span><span>يوتيوب بلس</span><span>X بلس</span></div></div>
-          <p>تطبيقات بلس لكل الآيفونات — تفعيل فوري وبدون جلبريك.</p>
+          <p class="pk">🎁 هدية من هنو ستور — أقوى متجر تطبيقات بلس</p>
+          <h3>سناب، انستا، تيك توك… بمزايا ما تلقاها في الأصلية</h3>
+          <div class="stats"><div><b><bdi dir="ltr">+11,000</bdi></b><span>تطبيق</span></div><div><b>10 ثوانٍ</b><span>للتفعيل</span></div><div><b><bdi dir="ltr">+10,000</bdi></b><span>تقييم ★</span></div></div>
+          <p>تفعيل فوري لكل الآيفونات، بدون جلبريك، وضمان طول مدة الاشتراك.</p>
           <a class="btn" href="https://1hno.com/تطبيقات-البلس/page-1793439814?ref=hno4k">شوف تطبيقات البلس</a>
         </div>
         <a class="btn" id="hnoDl" href="#">تنزيل الفيديو</a>
@@ -235,6 +268,12 @@ var $=function(id){return document.getElementById(id)};
 var TOOL_URL='https://xz7vs7.github.io/Hno4K/';
 var waLink='https://wa.me/?text='+encodeURIComponent('جرّب أداة هنو ستور المجانية — ترفع فيديوهاتك على تيك توك بجودة أعلى، والمعالجة داخل جوالك 👇\n'+TOOL_URL);
 $('hnoShareTop').href=waLink;$('hnoShareDone').href=waLink;
+var sl=$('hnoSlides'),dots=$('hnoDots').children,si=0,stimer=null;
+function goSlide(i){si=(i+sl.children.length)%sl.children.length;sl.scrollTo({left:-si*sl.clientWidth*(getComputedStyle(sl).direction==='rtl'?1:-1),behavior:'smooth'});}
+sl.addEventListener('scroll',function(){var i=Math.round(Math.abs(sl.scrollLeft)/sl.clientWidth);for(var k=0;k<dots.length;k++)dots[k].classList.toggle('on',k===i);si=i});
+function startSlides(){clearInterval(stimer);stimer=setInterval(function(){goSlide(si+1)},4500)}
+function stopSlides(){clearInterval(stimer)}
+
 var FF_URL='https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.js';
 var WORKER_URL='https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/umd/814.ffmpeg.js';
 var CORE='https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/esm';
@@ -295,7 +334,7 @@ function ui(stage,title){$('hnoStage').textContent=stage;$('hnoTitle').textConte
 $('hnoStart').addEventListener('click',async function(){
   var sel=root.querySelector('input[name=hnoM]:checked').value;var m=METHODS.filter(function(x){return x.id===sel})[0];
   step(3);cancelled=false;
-  $('hnoDone').classList.add('hide');$('hnoWait').classList.remove('hide');var tk=$('hnoTicker');tk.classList.add('off');tk.querySelector('.tk-go').textContent='بعد التجهيز';$('hnoCancel').classList.remove('hide');$('hnoRing').classList.remove('hide');
+  $('hnoDone').classList.add('hide');$('hnoWait').classList.remove('hide');startSlides();var tk=$('hnoTicker');tk.classList.add('off');tk.querySelector('.tk-go').textContent='بعد التجهيز';$('hnoCancel').classList.remove('hide');$('hnoRing').classList.remove('hide');
   $('hnoErr3').textContent='';$('hnoBar').style.width='0';$('hnoPct').textContent='0%';$('hnoHint').textContent='اترك هذه الصفحة مفتوحة حتى يصبح الفيديو جاهزاً.';
   var t0=Date.now();clearInterval(tick);
   tick=setInterval(function(){var s=(Date.now()-t0)/1000|0;$('hnoTimer').textContent=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},500);
@@ -314,14 +353,14 @@ $('hnoStart').addEventListener('click',async function(){
     $('hnoDl').href=outURL;$('hnoDl').download=file.name.replace(/\.[^.]+$/,'')+'_hno4k.mp4';
     clearInterval(tick);$('hnoBar').style.width='100%';$('hnoPct').textContent='100% — '+size(data.length);
     ui('اكتمل','الفيديو جاهز');$('hnoHint').textContent='اضغط تنزيل لحفظ الملف ثم ارفعه.';
-    $('hnoRing').classList.add('hide');$('hnoCancel').classList.add('hide');$('hnoDone').classList.remove('hide');$('hnoWait').classList.add('hide');var tk2=$('hnoTicker');tk2.classList.remove('off');tk2.querySelector('.tk-go').textContent='شوفها ←';
+    $('hnoRing').classList.add('hide');$('hnoCancel').classList.add('hide');$('hnoDone').classList.remove('hide');$('hnoWait').classList.add('hide');stopSlides();var tk2=$('hnoTicker');tk2.classList.remove('off');tk2.querySelector('.tk-go').textContent='شوفها ←';
     $('hnoDl').click();$('hnoAsk').classList.remove('hide');
   }catch(e){
-    if(cancelled)return;clearInterval(tick);$('hnoWait').classList.add('hide');$('hnoTicker').classList.remove('off');$('hnoTicker').querySelector('.tk-go').textContent='شوفها ←';$('hnoRing').classList.add('hide');ui('خطأ','تعذّرت المعالجة');
+    if(cancelled)return;clearInterval(tick);stopSlides();$('hnoWait').classList.add('hide');$('hnoTicker').classList.remove('off');$('hnoTicker').querySelector('.tk-go').textContent='شوفها ←';$('hnoRing').classList.add('hide');ui('خطأ','تعذّرت المعالجة');
     $('hnoErr3').textContent='جرّب طريقة أخرى أو ملفاً أصغر. ملفات 4K الطويلة قد تتجاوز ذاكرة المتصفح على الجوال.';console.error(e);
   }
 });
-$('hnoCancel').addEventListener('click',function(){cancelled=true;$('hnoTicker').classList.remove('off');$('hnoTicker').querySelector('.tk-go').textContent='شوفها ←';clearInterval(tick);try{ff&&ff.terminate()}catch(e){}loaded=false;step(2)});
+$('hnoCancel').addEventListener('click',function(){cancelled=true;stopSlides();$('hnoTicker').classList.remove('off');$('hnoTicker').querySelector('.tk-go').textContent='شوفها ←';clearInterval(tick);try{ff&&ff.terminate()}catch(e){}loaded=false;step(2)});
 $('hnoAgain').addEventListener('click',function(){file=null;$('hnoFileBox').innerHTML='';$('hnoFile').value='';$('hnoNext1').disabled=true;step(1)});
 
 root.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',function(){$(b.dataset.close).classList.add('hide')})});
