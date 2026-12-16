@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HNO 4K — تجهيز الفيديو</title>
+<style>body{margin:0;background:#0d0a14;padding:16px 0}</style></head><body>
+<!-- HNO 4K — أداة تجهيز الفيديو | الصق هذا الكود كاملاً في صفحة سلة (نوع HTML Code) -->
+<div id="hno4k" dir="rtl">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap');
+#hno4k{--bg:#0d0a14;--card:#16111f;--card2:#1d1629;--line:#2c2140;--ink:#f4f0fb;--mute:#9b91ad;--p1:#5b21b6;--p2:#9333ea;--p3:#c084fc;--grad:linear-gradient(135deg,#4c1d95,#7c3aed 55%,#a855f7);
+  font:16px/1.65 'IBM Plex Sans Arabic',Tajawal,system-ui,sans-serif;color:var(--ink);background:radial-gradient(120% 60% at 50% 0%,#2a1745 0%,var(--bg) 60%);border-radius:24px;padding:28px 16px 40px;max-width:600px;margin:0 auto;text-align:right;overflow:hidden}
+#hno4k *{box-sizing:border-box;min-width:0}
+#hno4k button,#hno4k input{font:inherit;color:inherit}
+#hno4k h2,#hno4k h3{font-family:Alexandria,'IBM Plex Sans Arabic',sans-serif;color:var(--ink);margin:0;line-height:1.25}
+#hno4k p{margin:0}
+#hno4k .hide{display:none!important}
+@media (prefers-reduced-motion:reduce){#hno4k *,#hno4k *::before,#hno4k *::after{animation:none!important;transition:none!important}}
+
+#hno4k .eyebrow{font-family:Alexandria,sans-serif;direction:ltr;text-align:center;font-size:12px;letter-spacing:.45em;color:var(--p3);opacity:.8}
+#hno4k .hero{text-align:center;margin:10px 0 6px}
+#hno4k .hero h2{font-size:34px;font-weight:800}
+#hno4k .hero h2 span{background:linear-gradient(90deg,#d8b4fe,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent}
+#hno4k .hero p{color:var(--mute);margin-top:6px;font-size:15px}
+
+#hno4k .steps{display:flex;align-items:center;margin:22px 6px}
+#hno4k .steps i{flex:1;height:1px;background:var(--line)}
+#hno4k .dot{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--mute);transition:.3s}
+#hno4k .dot.on{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 0 20px rgba(147,51,234,.55)}
+#hno4k .dot.ok{color:#c4b5fd;border-color:var(--p2)}
+
+#hno4k .card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:22px;padding:22px;margin-bottom:16px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+#hno4k .head{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
+#hno4k .num{flex:none;width:36px;height:36px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-weight:800;color:#fff}
+#hno4k .head h2{font-size:22px}
+#hno4k .sub{color:var(--mute);font-size:14px;margin-top:4px}
+
+#hno4k .drop{display:block;border:1.5px dashed rgba(168,85,247,.55);border-radius:18px;padding:32px 16px;text-align:center;cursor:pointer;background:rgba(147,51,234,.06);transition:.2s}
+#hno4k .drop.hot{background:rgba(147,51,234,.16)}
+#hno4k .plus{width:54px;height:54px;margin:0 auto 10px;border-radius:50%;background:rgba(147,51,234,.18);color:var(--p3);display:grid;place-items:center;font-size:30px;line-height:1}
+#hno4k .or{text-align:center;color:var(--mute);font-size:13px;margin:16px 0}
+#hno4k .tag{display:inline-block;font-size:12px;color:var(--p3);background:rgba(147,51,234,.14);padding:2px 10px;border-radius:99px}
+#hno4k input[type=url]{width:100%;margin-top:10px;padding:13px 16px;border-radius:99px;border:1px solid var(--line);background:#0f0b17;font-size:16px;direction:ltr;outline:0}
+#hno4k input[type=url]:focus{border-color:var(--p2)}
+
+#hno4k .btn{display:block;width:100%;text-align:center;text-decoration:none;border:0;border-radius:99px;padding:15px;font-weight:700;font-size:16px;cursor:pointer;background:var(--grad);color:#fff;margin-top:14px;box-shadow:0 10px 28px rgba(124,58,237,.4);transition:transform .15s}
+#hno4k .btn:active{transform:scale(.98)}
+#hno4k .btn.ghost{background:#0f0b17;border:1px solid var(--line);box-shadow:none;color:var(--ink)}
+#hno4k .btn:disabled{opacity:.45;cursor:not-allowed}
+#hno4k .btn:focus-visible,#hno4k .opt:focus-within,#hno4k .drop:focus-within{outline:2px solid var(--p3);outline-offset:2px}
+
+#hno4k .file{display:flex;gap:12px;align-items:center;padding:12px;border-radius:16px;background:#0f0b17;border:1px solid var(--line);margin-top:14px}
+#hno4k .file video{width:56px;height:56px;object-fit:cover;border-radius:12px;background:#000;flex:none}
+#hno4k .file strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#hno4k .file small{color:var(--mute)}
+
+#hno4k .opt{display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:18px;border:1px solid var(--line);background:#0f0b17;margin-bottom:10px;cursor:pointer;transition:.2s}
+#hno4k .opt.sel{border-color:var(--p2);background:rgba(147,51,234,.1);box-shadow:inset 0 0 0 1px rgba(168,85,247,.25)}
+#hno4k .opt input{accent-color:#9333ea;width:20px;height:20px;margin:3px 0 0;flex:none}
+#hno4k .opt strong{display:block;font-size:16px}
+#hno4k .opt span{color:var(--mute);font-size:13px}
+#hno4k .opt em{font-style:normal;font-size:11px;color:#fff;background:var(--grad);padding:1px 8px;border-radius:99px;margin-inline-start:6px;vertical-align:middle}
+
+#hno4k .badge{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--mute);padding:10px 16px;border:1px solid var(--line);border-radius:99px;margin-bottom:16px;background:var(--card)}
+#hno4k .badge::before{content:"";width:8px;height:8px;border-radius:50%;background:#34d399;flex:none;box-shadow:0 0 8px #34d399}
+#hno4k .center{text-align:center}
+#hno4k .ring{width:68px;height:68px;margin:14px auto;border-radius:50%;border:3px solid var(--line);border-top-color:var(--p3);animation:hnoSpin 1s linear infinite}
+@keyframes hnoSpin{to{transform:rotate(360deg)}}
+#hno4k .live{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--p3)}
+#hno4k .live::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+#hno4k .bar{height:8px;border-radius:9px;background:#0f0b17;overflow:hidden;margin:16px 0 6px}
+#hno4k .bar div{height:100%;width:0;background:var(--grad);transition:width .3s}
+#hno4k .small{font-size:12px;color:var(--mute);direction:ltr}
+#hno4k .err{color:#fca5a5;font-size:14px;margin-top:10px}
+
+#hno4k .promo{position:relative;overflow:hidden;border-radius:22px;padding:22px;margin-top:16px;background:var(--grad);text-align:center;color:#fff}
+#hno4k .promo::after{content:"";position:absolute;inset:auto -30% -60% -30%;height:120%;background:radial-gradient(closest-side,rgba(255,255,255,.18),transparent);pointer-events:none}
+#hno4k .promo h3{color:#fff;font-size:22px}
+#hno4k .promo p{opacity:.9;font-size:14px;margin-top:6px}
+#hno4k .promo .btn{background:#fff;color:#4c1d95;box-shadow:none;position:relative;z-index:1}
+
+#hno4k .modal{position:fixed;inset:0;background:rgba(6,3,12,.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;padding:16px;z-index:99999}
+#hno4k .modal .card{width:100%;max-width:440px;margin:0}
+#hno4k .x{float:left;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#0f0b17;cursor:pointer;color:var(--ink)}
+#hno4k #hnoThumbVid{width:100%;border-radius:16px;background:#000;max-height:50vh;display:block}
+#hno4k input[type=range]{width:100%;accent-color:#9333ea;margin-top:12px}
+</style>
+
+  <div class="eyebrow">HNO · 4K</div>
+  <div class="hero">
+    <h2>ارفع فيديوهاتك <span>بجودة أعلى</span></h2>
+    <p>أداة مجانية تجهّز مقطعك للرفع — المعالجة داخل جوالك.</p>
+  </div>
+
+  <div class="steps" aria-hidden="true">
+    <div class="dot on" id="hnoD1">1</div><i></i><div class="dot" id="hnoD2">2</div><i></i><div class="dot" id="hnoD3">3</div>
+  </div>
+
+  <!-- STEP 1 -->
+  <section id="hnoS1">
+    <div class="card">
+      <div class="head"><div class="num">1</div><div><h2>اختر الفيديو</h2><p class="sub">ندعم صيغ الفيديو الشائعة. المعالجة تتم داخل المتصفح، والفيديو لا يغادر جهازك.</p></div></div>
+      <label class="drop" id="hnoDrop">
+        <div class="plus">+</div>
+        <strong>اختيار ملف</strong>
+        <p class="sub">أو اسحب الفيديو وأفلته هنا</p>
+        <input type="file" id="hnoFile" accept="video/*" style="display:none">
+      </label>
+      <div id="hnoFileBox"></div>
+      <div class="or">أو</div>
+      <span class="tag">رابط مباشر</span>
+      <h3 style="margin-top:8px;font-size:18px">استخدم رابط فيديو</h3>
+      <p class="sub">الصق رابطاً مباشراً لملف فيديو يسمح موقعه بالتحميل من المتصفح.</p>
+      <input type="url" id="hnoUrl" placeholder="https://example.com/video.mp4">
+      <button type="button" class="btn ghost" id="hnoUrlBtn">جلب الفيديو من الرابط</button>
+      <div class="err" id="hnoErr1"></div>
+      <button type="button" class="btn" id="hnoNext1" disabled>التالي</button>
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section id="hnoS2" class="hide">
+    <div class="card">
+      <div class="head"><div class="num">2</div><div><h2>اختر طريقة التجهيز</h2><p class="sub">كل طريقة تنتج ملف MP4 جاهز للرفع.</p></div></div>
+      <div id="hnoOpts"></div>
+      <button type="button" class="btn" id="hnoStart">ابدأ التجهيز</button>
+      <button type="button" class="btn ghost" id="hnoBack">رجوع</button>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section id="hnoS3" class="hide">
+    <div class="badge">معالجة محلية — الفيديو لا يغادر جهازك</div>
+    <div class="card center">
+      <div class="small" id="hnoTimer">00:00</div>
+      <div class="ring" id="hnoRing"></div>
+      <span class="live" id="hnoStage">تجهيز</span>
+      <h2 id="hnoTitle" style="margin-top:8px;font-size:24px">جاري تحضير المعالج</h2>
+      <p class="sub" id="hnoHint">اترك هذه الصفحة مفتوحة حتى يصبح الفيديو جاهزاً.</p>
+      <div class="bar"><div id="hnoBar"></div></div>
+      <div class="small" id="hnoPct">0%</div>
+      <div class="err" id="hnoErr3"></div>
+      <button type="button" class="btn ghost" id="hnoCancel" style="width:auto;display:inline-block;padding:12px 28px">إلغاء العملية</button>
+      <div id="hnoDone" class="hide">
+        <a class="btn" id="hnoDl" href="#">تنزيل الفيديو</a>
+        <button type="button" class="btn ghost" id="hnoThumbOpen">اختيار صورة مصغّرة</button>
+        <button type="button" class="btn ghost" id="hnoAgain">تجهيز فيديو آخر</button>
+      </div>
+    </div>
+    <div class="promo">
+      <h3>تبي تطبيقات بلس؟</h3>
+      <p>سناب بلس، انستا بلس، تيك توك بلس وأكثر — تفعيل فوري لكل الآيفونات.</p>
+      <a class="btn" href="https://1hno.com">اختر باقتك</a>
+    </div>
+  </section>
+
+  <div class="eyebrow" style="margin-top:22px">POWERED BY HNO</div>
+
+  <!-- ask thumbnail -->
+  <div class="modal hide" id="hnoAsk">
+    <div class="card">
+      <button type="button" class="x" data-close="hnoAsk" aria-label="إغلاق">✕</button>
+      <span class="live">صورة مصغّرة اختيارية</span>
+      <h2 style="margin-top:6px;font-size:22px">هل تريد اختيار صورة مصغّرة؟</h2>
+      <p class="sub">يبدأ تنزيل الفيديو. احفظ إطاراً بصيغة JPG إذا أردت غلافاً مناسباً؛ الصورة لا تعدّل الفيديو.</p>
+      <button type="button" class="btn ghost" data-close="hnoAsk">لا، شكراً</button>
+      <button type="button" class="btn" id="hnoAskYes">نعم، اختر إطاراً</button>
+    </div>
+  </div>
+
+  <!-- thumbnail picker -->
+  <div class="modal hide" id="hnoThumb">
+    <div class="card">
+      <button type="button" class="x" data-close="hnoThumb" aria-label="إغلاق">✕</button>
+      <h2 style="margin-bottom:12px;font-size:22px">اختر الإطار</h2>
+      <video id="hnoThumbVid" playsinline muted></video>
+      <input type="range" id="hnoScrub" min="0" max="1000" value="0" aria-label="موضع الإطار">
+      <button type="button" class="btn" id="hnoSaveThumb">حفظ الصورة JPG</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+var root=document.getElementById('hno4k'); if(!root||root.dataset.ready) return; root.dataset.ready='1';
+var $=function(id){return document.getElementById(id)};
+var FF_URL='https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.js';
+var WORKER_URL='https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/umd/814.ffmpeg.js';
+var CORE='https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/esm';
+
+var METHODS=[
+ {id:'fps',name:'FPS Method',note:'الأسرع',desc:'تعديل توقيت الإطارات فقط، بدون إعادة ضغط الصورة.',
+  run:function(i){return [['-i',i,'-map','0:v:0','-map','0:a?','-c','copy','-video_track_timescale','60000','-movflags','+faststart','out.mp4']]}},
+ {id:'ts',name:'720p60 Method',desc:'ينسخ الصورة بدون إعادة ترميز ويغلّفها عبر MPEG-TS ثم MP4.',
+  run:function(i){return [['-i',i,'-map','0:v:0','-map','0:a?','-c','copy','-f','mpegts','mid.ts'],['-i','mid.ts','-c','copy','-movflags','+faststart','out.mp4']]}},
+ {id:'hq',name:'ضغط بجودة عالية',note:'أبطأ',desc:'ينتج ملف H.264 MP4 أخف مع الحفاظ على الدقة وتوقيت الإطارات.',
+  run:function(i){return [['-i',i,'-c:v','libx264','-preset','veryfast','-crf','18','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart','out.mp4']]}},
+ {id:'compat',name:'تجهيز MP4 عالي التوافق',note:'أبطأ',desc:'يعيد ترميز المقطع إلى H.264 بدقة 1080p حتى 60 إطاراً في الثانية، مع صوت AAC.',
+  run:function(i){return [['-i',i,'-vf',"scale='if(gt(iw,ih),-2,1080)':'if(gt(iw,ih),1080,-2)'",'-fpsmax','60','-c:v','libx264','-profile:v','high','-preset','veryfast','-crf','17','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart','out.mp4']]}}
+];
+$('hnoOpts').innerHTML=METHODS.map(function(m,k){return '<label class="opt'+(k?'':' sel')+'"><input type="radio" name="hnoM" value="'+m.id+'"'+(k?'':' checked')+'><div><strong>'+m.name+(m.note?'<em>'+m.note+'</em>':'')+'</strong><span>'+m.desc+'</span></div></label>'}).join('');
+$('hnoOpts').addEventListener('change',function(){root.querySelectorAll('.opt').forEach(function(o){o.classList.toggle('sel',o.querySelector('input').checked)})});
+
+var file=null,outURL=null,ff=null,loaded=false,tick=null,cancelled=false;
+function size(b){return b>1e9?(b/1e9).toFixed(2)+' GB':(b/1e6).toFixed(1)+' MB'}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function step(n){[1,2,3].forEach(function(k){$('hnoS'+k).classList.toggle('hide',k!==n);var d=$('hnoD'+k);d.classList.toggle('on',k===n);d.classList.toggle('ok',k<n);d.textContent=k<n?'✓':k});root.scrollIntoView({behavior:'smooth',block:'start'})}
+function setFile(f){
+  if(!f||!(/^video\//.test(f.type)||/\.(mov|mp4|m4v|webm|mkv|avi)$/i.test(f.name))){$('hnoErr1').textContent='هذا الملف ليس فيديو.';return}
+  file=f;$('hnoErr1').textContent='';
+  $('hnoFileBox').innerHTML='<div class="file"><video src="'+URL.createObjectURL(f)+'" muted playsinline preload="metadata"></video><div><strong>'+esc(f.name)+'</strong><small>'+size(f.size)+'</small></div></div>';
+  $('hnoNext1').disabled=false;
+}
+$('hnoFile').addEventListener('change',function(e){setFile(e.target.files[0])});
+var drop=$('hnoDrop');
+['dragenter','dragover'].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.add('hot')})});
+['dragleave','drop'].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.remove('hot')})});
+drop.addEventListener('drop',function(e){setFile(e.dataTransfer.files[0])});
+$('hnoUrlBtn').addEventListener('click',async function(){
+  var url=$('hnoUrl').value.trim();if(!url)return;$('hnoErr1').textContent='جاري الجلب…';
+  try{var r=await fetch(url);if(!r.ok)throw 0;var b=await r.blob();var name=new URL(url).pathname.split('/').pop()||'video.mp4';setFile(new File([b],name,{type:b.type||'video/mp4'}))}
+  catch(e){$('hnoErr1').textContent='تعذّر جلب الرابط. غالباً الموقع لا يسمح بالتحميل من المتصفح — نزّل الملف واختره من جهازك.'}
+});
+$('hnoNext1').addEventListener('click',function(){step(2)});
+$('hnoBack').addEventListener('click',function(){step(1)});
+
+function loadScript(src){return new Promise(function(ok,no){if(window.FFmpegWASM)return ok();var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+async function blobURL(url,type,label){
+  var r=await fetch(url);var total=+r.headers.get('content-length')||0;var rd=r.body.getReader();var parts=[],got=0;
+  for(;;){var x=await rd.read();if(x.done)break;parts.push(x.value);got+=x.value.length;
+    if(label){$('hnoPct').textContent=label+' '+size(got)+(total?' / '+size(total):'');if(total)$('hnoBar').style.width=(got/total*100)+'%'}}
+  return URL.createObjectURL(new Blob(parts,{type:type}));
+}
+async function loadFF(){
+  if(loaded)return;
+  await loadScript(FF_URL);
+  ff=new FFmpegWASM.FFmpeg();
+  ff.on('progress',function(p){var v=p.progress;if(v>=0&&v<=1){var n=Math.round(v*100);$('hnoBar').style.width=n+'%';$('hnoPct').textContent=n+'%'}});
+  await ff.load({classWorkerURL:await blobURL(WORKER_URL,'text/javascript'),coreURL:await blobURL(CORE+'/ffmpeg-core.js','text/javascript'),wasmURL:await blobURL(CORE+'/ffmpeg-core.wasm','application/wasm','تحميل المعالج')});
+  loaded=true;
+}
+function ui(stage,title){$('hnoStage').textContent=stage;$('hnoTitle').textContent=title}
+
+$('hnoStart').addEventListener('click',async function(){
+  var sel=root.querySelector('input[name=hnoM]:checked').value;var m=METHODS.filter(function(x){return x.id===sel})[0];
+  step(3);cancelled=false;
+  $('hnoDone').classList.add('hide');$('hnoCancel').classList.remove('hide');$('hnoRing').classList.remove('hide');
+  $('hnoErr3').textContent='';$('hnoBar').style.width='0';$('hnoPct').textContent='0%';$('hnoHint').textContent='اترك هذه الصفحة مفتوحة حتى يصبح الفيديو جاهزاً.';
+  var t0=Date.now();clearInterval(tick);
+  tick=setInterval(function(){var s=(Date.now()-t0)/1000|0;$('hnoTimer').textContent=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},500);
+  try{
+    ui('تجهيز','جاري تحضير المعالج');await loadFF();if(cancelled)return;
+    var ext=(file.name.match(/\.[a-z0-9]+$/i)||['.mp4'])[0].toLowerCase();var inName='in'+ext;
+    ui('قراءة','جاري قراءة الفيديو');
+    await ff.writeFile(inName,new Uint8Array(await file.arrayBuffer()));
+    ui('معالجة',m.name);$('hnoPct').textContent='0%';
+    var cmds=m.run(inName);
+    for(var i=0;i<cmds.length;i++){var code=await ff.exec(cmds[i]);if(cancelled)return;if(code!==0)throw new Error('ffmpeg '+code)}
+    var data=await ff.readFile('out.mp4');
+    try{await ff.deleteFile(inName);await ff.deleteFile('out.mp4');if(m.id==='ts')await ff.deleteFile('mid.ts')}catch(e){}
+    if(outURL)URL.revokeObjectURL(outURL);
+    outURL=URL.createObjectURL(new Blob([data.buffer],{type:'video/mp4'}));
+    $('hnoDl').href=outURL;$('hnoDl').download=file.name.replace(/\.[^.]+$/,'')+'_hno4k.mp4';
+    clearInterval(tick);$('hnoBar').style.width='100%';$('hnoPct').textContent='100% — '+size(data.length);
+    ui('اكتمل','الفيديو جاهز');$('hnoHint').textContent='اضغط تنزيل لحفظ الملف ثم ارفعه.';
+    $('hnoRing').classList.add('hide');$('hnoCancel').classList.add('hide');$('hnoDone').classList.remove('hide');
+    $('hnoDl').click();$('hnoAsk').classList.remove('hide');
+  }catch(e){
+    if(cancelled)return;clearInterval(tick);$('hnoRing').classList.add('hide');ui('خطأ','تعذّرت المعالجة');
+    $('hnoErr3').textContent='جرّب طريقة أخرى أو ملفاً أصغر. ملفات 4K الطويلة قد تتجاوز ذاكرة المتصفح على الجوال.';console.error(e);
+  }
+});
+$('hnoCancel').addEventListener('click',function(){cancelled=true;clearInterval(tick);try{ff&&ff.terminate()}catch(e){}loaded=false;step(2)});
+$('hnoAgain').addEventListener('click',function(){file=null;$('hnoFileBox').innerHTML='';$('hnoFile').value='';$('hnoNext1').disabled=true;step(1)});
+
+root.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',function(){$(b.dataset.close).classList.add('hide')})});
+var tv=$('hnoThumbVid');
+function openThumb(){$('hnoAsk').classList.add('hide');tv.src=outURL||URL.createObjectURL(file);$('hnoThumb').classList.remove('hide')}
+$('hnoAskYes').addEventListener('click',openThumb);$('hnoThumbOpen').addEventListener('click',openThumb);
+$('hnoScrub').addEventListener('input',function(e){if(tv.duration)tv.currentTime=tv.duration*e.target.value/1000});
+$('hnoSaveThumb').addEventListener('click',function(){
+  var c=document.createElement('canvas');c.width=tv.videoWidth;c.height=tv.videoHeight;c.getContext('2d').drawImage(tv,0,0);
+  c.toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=file.name.replace(/\.[^.]+$/,'')+'_cover.jpg';document.body.appendChild(a);a.click();a.remove()},'image/jpeg',0.95);
+});
+})();
+</script>
+
+</body></html>
