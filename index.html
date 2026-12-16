@@ -87,6 +87,17 @@
 #hno4k .promo .pk{font-size:12px;letter-spacing:.1em;opacity:.8;margin:0}
 #hno4k .foot{text-align:center;font-size:13px;color:var(--mute);margin-top:6px}
 #hno4k .foot a{color:var(--p3);text-decoration:none;font-weight:700}
+#hno4k .promo{text-align:center;margin:4px 0 16px;padding:20px 18px}
+#hno4k .promo h3{font-size:17px;margin-top:4px}
+#hno4k .promo .btn{margin-top:14px}
+#hno4k .wait{margin-top:18px;padding:16px;border-radius:18px;border:1px solid rgba(168,85,247,.35);background:rgba(147,51,234,.08);text-align:center}
+#hno4k .wait h3{font-size:16px;margin-top:2px}
+#hno4k .wait .pk{font-size:13px;color:var(--p3);margin:0}
+#hno4k .wn{font-size:12px;color:var(--mute);margin-top:10px!important}
+#hno4k .chips{overflow:hidden;margin:12px -6px 4px;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+#hno4k .track{display:flex;gap:8px;width:max-content;animation:hnoSlide 18s linear infinite}
+#hno4k .track span{flex:none;font-size:13px;font-weight:500;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#fff;white-space:nowrap}
+@keyframes hnoSlide{from{transform:translateX(0)}to{transform:translateX(50%)}}
 #hno4k .modal{position:fixed;inset:0;background:rgba(6,3,12,.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;padding:16px;z-index:99999}
 #hno4k .modal .card{width:100%;max-width:440px;margin:0}
 #hno4k .x{float:left;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#0f0b17;cursor:pointer;color:var(--ink)}
@@ -150,20 +161,28 @@
       <div class="bar"><div id="hnoBar"></div></div>
       <div class="small" id="hnoPct">0%</div>
       <div class="err" id="hnoErr3"></div>
+      <div class="wait" id="hnoWait">
+        <p class="pk">وأنت تنتظر 👀</p>
+        <h3>تطبيقات بلس للآيفون من هنو ستور</h3>
+        <div class="chips"><div class="track"><span>سناب بلس</span><span>انستا بلس</span><span>تيك توك بلس</span><span>واتساب بلس</span><span>يوتيوب بلس</span><span>X بلس</span><span>سناب بلس</span><span>انستا بلس</span><span>تيك توك بلس</span><span>واتساب بلس</span><span>يوتيوب بلس</span><span>X بلس</span></div></div>
+        <p class="wn">رابط المتجر يطلع لك أول ما يجهز فيديوك — لا تطلع من الصفحة الحين.</p>
+      </div>
       <button type="button" class="btn ghost" id="hnoCancel" style="width:auto;display:inline-block;padding:12px 28px">إلغاء العملية</button>
       <div id="hnoDone" class="hide">
+        <div class="promo" id="hnoPromo">
+          <p class="pk">🎁 هدية من هنو ستور</p>
+          <h3>تبي سناب وانستا وتيك توك بمزايا أكثر؟</h3>
+          <div class="chips"><div class="track"><span>سناب بلس</span><span>انستا بلس</span><span>تيك توك بلس</span><span>واتساب بلس</span><span>يوتيوب بلس</span><span>X بلس</span><span>سناب بلس</span><span>انستا بلس</span><span>تيك توك بلس</span><span>واتساب بلس</span><span>يوتيوب بلس</span><span>X بلس</span></div></div>
+          <p>تطبيقات بلس لكل الآيفونات — تفعيل فوري وبدون جلبريك.</p>
+          <a class="btn" href="https://1hno.com/تطبيقات-البلس/page-1793439814?ref=hno4k">شوف تطبيقات البلس</a>
+        </div>
         <a class="btn" id="hnoDl" href="#">تنزيل الفيديو</a>
         <button type="button" class="btn ghost" id="hnoThumbOpen">اختيار صورة مصغّرة</button>
         <a class="btn share" id="hnoShareDone" href="#">عجبتك؟ أرسلها لصاحبك على واتساب</a>
         <button type="button" class="btn ghost" id="hnoAgain">تجهيز فيديو آخر</button>
       </div>
     </div>
-    <div class="promo hide" id="hnoPromo">
-      <p class="pk">هدية من</p>
-      <h3>هنو ستور — تطبيقات بلس للآيفون</h3>
-      <p>سناب بلس، انستا بلس، تيك توك بلس وأكثر — تفعيل فوري لكل الآيفونات.</p>
-      <a class="btn" href="https://1hno.com/?ref=hno4k">تعرّف على المتجر</a>
-    </div>
+
   </section>
 
   <div class="eyebrow" style="margin-top:22px">POWERED BY HNO</div>
@@ -260,7 +279,7 @@ function ui(stage,title){$('hnoStage').textContent=stage;$('hnoTitle').textConte
 $('hnoStart').addEventListener('click',async function(){
   var sel=root.querySelector('input[name=hnoM]:checked').value;var m=METHODS.filter(function(x){return x.id===sel})[0];
   step(3);cancelled=false;
-  $('hnoDone').classList.add('hide');$('hnoPromo').classList.add('hide');$('hnoCancel').classList.remove('hide');$('hnoRing').classList.remove('hide');
+  $('hnoDone').classList.add('hide');$('hnoWait').classList.remove('hide');$('hnoCancel').classList.remove('hide');$('hnoRing').classList.remove('hide');
   $('hnoErr3').textContent='';$('hnoBar').style.width='0';$('hnoPct').textContent='0%';$('hnoHint').textContent='اترك هذه الصفحة مفتوحة حتى يصبح الفيديو جاهزاً.';
   var t0=Date.now();clearInterval(tick);
   tick=setInterval(function(){var s=(Date.now()-t0)/1000|0;$('hnoTimer').textContent=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},500);
@@ -279,10 +298,10 @@ $('hnoStart').addEventListener('click',async function(){
     $('hnoDl').href=outURL;$('hnoDl').download=file.name.replace(/\.[^.]+$/,'')+'_hno4k.mp4';
     clearInterval(tick);$('hnoBar').style.width='100%';$('hnoPct').textContent='100% — '+size(data.length);
     ui('اكتمل','الفيديو جاهز');$('hnoHint').textContent='اضغط تنزيل لحفظ الملف ثم ارفعه.';
-    $('hnoRing').classList.add('hide');$('hnoCancel').classList.add('hide');$('hnoDone').classList.remove('hide');$('hnoPromo').classList.remove('hide');
+    $('hnoRing').classList.add('hide');$('hnoCancel').classList.add('hide');$('hnoDone').classList.remove('hide');$('hnoWait').classList.add('hide');
     $('hnoDl').click();$('hnoAsk').classList.remove('hide');
   }catch(e){
-    if(cancelled)return;clearInterval(tick);$('hnoRing').classList.add('hide');ui('خطأ','تعذّرت المعالجة');
+    if(cancelled)return;clearInterval(tick);$('hnoWait').classList.add('hide');$('hnoRing').classList.add('hide');ui('خطأ','تعذّرت المعالجة');
     $('hnoErr3').textContent='جرّب طريقة أخرى أو ملفاً أصغر. ملفات 4K الطويلة قد تتجاوز ذاكرة المتصفح على الجوال.';console.error(e);
   }
 });
