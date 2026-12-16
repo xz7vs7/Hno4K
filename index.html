@@ -124,6 +124,14 @@
 #hno4k .sdots{display:flex;gap:6px;justify-content:center;margin-top:8px}
 #hno4k .sdots i{width:6px;height:6px;border-radius:99px;background:rgba(255,255,255,.25);transition:.3s}
 #hno4k .sdots i.on{width:18px;background:var(--p3)}
+#hno4k .apps{margin-top:14px;padding-top:14px;border-top:1px solid rgba(192,132,252,.25);text-align:right}
+#hno4k .apps h3{font-size:16px;text-align:center;margin-bottom:10px}
+#hno4k .app{display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);margin-bottom:8px}
+#hno4k .ai{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:color-mix(in srgb,var(--c) 22%,transparent);border:1px solid color-mix(in srgb,var(--c) 55%,transparent)}
+#hno4k .app strong{display:block;font-size:15px;font-weight:600;margin-bottom:4px}
+#hno4k .feats{display:flex;flex-wrap:wrap;gap:5px}
+#hno4k .feats span{font-size:12px;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.08);color:#e9d5ff}
+#hno4k .more{text-align:center;font-size:13px;color:var(--p3);margin-top:6px!important;font-weight:500}
 #hno4k .modal{position:fixed;inset:0;background:rgba(6,3,12,.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;padding:16px;z-index:99999}
 #hno4k .modal .card{width:100%;max-width:440px;margin:0}
 #hno4k .x{float:left;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#0f0b17;cursor:pointer;color:var(--ink)}
@@ -200,10 +208,6 @@
             <p>نسخ معدّلة من تطبيقاتك المفضلة بمزايا ما تلقاها في الأصلية — تشتغل على الآيفون بدون جلبريك.</p>
           </div>
           <div class="sl">
-            <h3>سناب بلس 👻</h3>
-            <ul><li>حفظ القصص والفيديوهات</li><li>مغيّر الصوت</li><li>تشوف المحادثات المحذوفة</li></ul>
-          </div>
-          <div class="sl">
             <h3>ليش هنو ستور؟</h3>
             <div class="stats"><div><b><bdi dir="ltr">+11,000</bdi></b><span>تطبيق</span></div><div><b>10 ثوانٍ</b><span>للتفعيل</span></div><div><b>بدون</b><span>جلبريك</span></div></div>
           </div>
@@ -213,7 +217,16 @@
             <p>أقوى متجر تطبيقات معدّلة — وضمان طول مدة اشتراكك.</p>
           </div>
         </div>
-        <div class="sdots" id="hnoDots"><i class="on"></i><i></i><i></i><i></i></div>
+        <div class="sdots" id="hnoDots"><i class="on"></i><i></i><i></i></div>
+        <div class="apps">
+          <h3>أبرز تطبيقات البلس</h3>
+          <div class="app"><div class="ai" style="--c:#facc15">👻</div><div><strong>سناب بلس</strong><div class="feats"><span>حفظ القصص والفيديوهات</span><span>مغيّر الصوت</span><span>تشوف المحادثات المحذوفة</span></div></div></div>
+          <div class="app"><div class="ai" style="--c:#ec4899">📸</div><div><strong>انستا بلس</strong><div class="feats"><span>تنزيل الصور والريلز</span><span>تشوف الستوري بدون ما يدرون</span><span>تنزيل الستوري</span></div></div></div>
+          <div class="app"><div class="ai" style="--c:#22d3ee">🎵</div><div><strong>تيك توك بلس</strong><div class="feats"><span>تنزيل بدون علامة مائية</span><span>بدون إعلانات</span><span>تنزيل الصوت</span></div></div></div>
+          <div class="app"><div class="ai" style="--c:#22c55e">💬</div><div><strong>واتساب بلس</strong><div class="feats"><span>إخفاء آخر ظهور والصح الأزرق</span><span>تشوف الرسائل المحذوفة</span><span>حفظ الحالات</span></div></div></div>
+          <div class="app"><div class="ai" style="--c:#ef4444">▶️</div><div><strong>يوتيوب بلس</strong><div class="feats"><span>بدون إعلانات</span><span>تشغيل بالخلفية</span><span>تنزيل الفيديوهات</span></div></div></div>
+          <p class="more">وأكثر من 11,000 تطبيق ثاني في هنو ستور</p>
+        </div>
         <p class="wn">رابط المتجر يطلع لك أول ما يجهز فيديوك — لا تطلع من الصفحة الحين.</p>
       </div>
       <button type="button" class="btn ghost" id="hnoCancel" style="width:auto;display:inline-block;padding:12px 28px">إلغاء العملية</button>
