@@ -90,7 +90,7 @@
 #hno4k .promo{text-align:center;margin:4px 0 16px;padding:20px 18px}
 #hno4k .promo h3{font-size:17px;margin-top:4px}
 #hno4k .promo .btn{margin-top:14px}
-#hno4k .wait{margin-top:18px;padding:16px;border-radius:18px;border:1px solid rgba(168,85,247,.35);background:rgba(147,51,234,.08);text-align:center}
+#hno4k .wait{margin-top:18px;padding:18px 16px;border-radius:20px;border:1px solid rgba(192,132,252,.5);background:linear-gradient(160deg,rgba(109,40,217,.35),rgba(59,7,100,.25));text-align:center;box-shadow:0 0 30px rgba(124,58,237,.25)}
 #hno4k .wait h3{font-size:16px;margin-top:2px}
 #hno4k .wait .pk{font-size:13px;color:var(--p3);margin:0}
 #hno4k .wn{font-size:12px;color:var(--mute);margin-top:10px!important}
@@ -98,6 +98,17 @@
 #hno4k .track{display:flex;gap:8px;width:max-content;animation:hnoSlide 18s linear infinite}
 #hno4k .track span{flex:none;font-size:13px;font-weight:500;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#fff;white-space:nowrap}
 @keyframes hnoSlide{from{transform:translateX(0)}to{transform:translateX(50%)}}
+#hno4k .ticker{display:flex;align-items:center;gap:8px;margin:-8px 0 18px;padding:6px;border-radius:99px;text-decoration:none;color:#fff;background:linear-gradient(90deg,#3b0764,#6d28d9,#3b0764);background-size:200% 100%;animation:hnoGlow 4s ease-in-out infinite;box-shadow:0 0 0 1px rgba(192,132,252,.45),0 8px 30px rgba(124,58,237,.45)}
+#hno4k .ticker.off{pointer-events:none;opacity:.85}
+#hno4k .tk-tag,#hno4k .tk-go{flex:none;font-size:12px;font-weight:600;padding:6px 12px;border-radius:99px;white-space:nowrap}
+#hno4k .tk-tag{background:rgba(255,255,255,.16)}
+#hno4k .tk-go{background:#fff;color:#4c1d95}
+#hno4k .ticker.off .tk-go{background:rgba(255,255,255,.2);color:#fff}
+#hno4k .tk-view{flex:1;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+#hno4k .tk-track{display:flex;align-items:center;gap:10px;width:max-content;animation:hnoSlide 22s linear infinite}
+#hno4k .tk-track span{font-size:13px;font-weight:500;white-space:nowrap}
+#hno4k .tk-track i{font-style:normal;color:#e9d5ff;font-size:10px}
+@keyframes hnoGlow{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
 #hno4k .modal{position:fixed;inset:0;background:rgba(6,3,12,.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;padding:16px;z-index:99999}
 #hno4k .modal .card{width:100%;max-width:440px;margin:0}
 #hno4k .x{float:left;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#0f0b17;cursor:pointer;color:var(--ink)}
@@ -105,6 +116,11 @@
 #hno4k input[type=range]{width:100%;accent-color:#9333ea;margin-top:12px}
 </style>
 
+  <a class="ticker" id="hnoTicker" href="https://1hno.com/تطبيقات-البلس/page-1793439814?ref=hno4k">
+    <b class="tk-tag">تطبيقات بلس</b>
+    <div class="tk-view"><div class="tk-track"><span>سناب بلس</span><i>✦</i><span>انستا بلس</span><i>✦</i><span>تيك توك بلس</span><i>✦</i><span>واتساب بلس</span><i>✦</i><span>يوتيوب بلس</span><i>✦</i><span>X بلس</span><i>✦</i><span>+11,000 تطبيق</span><i>✦</i><span>سناب بلس</span><i>✦</i><span>انستا بلس</span><i>✦</i><span>تيك توك بلس</span><i>✦</i><span>واتساب بلس</span><i>✦</i><span>يوتيوب بلس</span><i>✦</i><span>X بلس</span><i>✦</i><span>+11,000 تطبيق</span><i>✦</i></div></div>
+    <b class="tk-go">شوفها ←</b>
+  </a>
   <div class="eyebrow">HNO · 4K</div>
   <div class="gift">🎁 هدية مجانية من <b>هنو ستور</b></div>
   <div class="hero">
@@ -279,7 +295,7 @@ function ui(stage,title){$('hnoStage').textContent=stage;$('hnoTitle').textConte
 $('hnoStart').addEventListener('click',async function(){
   var sel=root.querySelector('input[name=hnoM]:checked').value;var m=METHODS.filter(function(x){return x.id===sel})[0];
   step(3);cancelled=false;
-  $('hnoDone').classList.add('hide');$('hnoWait').classList.remove('hide');$('hnoCancel').classList.remove('hide');$('hnoRing').classList.remove('hide');
+  $('hnoDone').classList.add('hide');$('hnoWait').classList.remove('hide');var tk=$('hnoTicker');tk.classList.add('off');tk.querySelector('.tk-go').textContent='بعد التجهيز';$('hnoCancel').classList.remove('hide');$('hnoRing').classList.remove('hide');
   $('hnoErr3').textContent='';$('hnoBar').style.width='0';$('hnoPct').textContent='0%';$('hnoHint').textContent='اترك هذه الصفحة مفتوحة حتى يصبح الفيديو جاهزاً.';
   var t0=Date.now();clearInterval(tick);
   tick=setInterval(function(){var s=(Date.now()-t0)/1000|0;$('hnoTimer').textContent=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},500);
@@ -298,14 +314,14 @@ $('hnoStart').addEventListener('click',async function(){
     $('hnoDl').href=outURL;$('hnoDl').download=file.name.replace(/\.[^.]+$/,'')+'_hno4k.mp4';
     clearInterval(tick);$('hnoBar').style.width='100%';$('hnoPct').textContent='100% — '+size(data.length);
     ui('اكتمل','الفيديو جاهز');$('hnoHint').textContent='اضغط تنزيل لحفظ الملف ثم ارفعه.';
-    $('hnoRing').classList.add('hide');$('hnoCancel').classList.add('hide');$('hnoDone').classList.remove('hide');$('hnoWait').classList.add('hide');
+    $('hnoRing').classList.add('hide');$('hnoCancel').classList.add('hide');$('hnoDone').classList.remove('hide');$('hnoWait').classList.add('hide');var tk2=$('hnoTicker');tk2.classList.remove('off');tk2.querySelector('.tk-go').textContent='شوفها ←';
     $('hnoDl').click();$('hnoAsk').classList.remove('hide');
   }catch(e){
-    if(cancelled)return;clearInterval(tick);$('hnoWait').classList.add('hide');$('hnoRing').classList.add('hide');ui('خطأ','تعذّرت المعالجة');
+    if(cancelled)return;clearInterval(tick);$('hnoWait').classList.add('hide');$('hnoTicker').classList.remove('off');$('hnoTicker').querySelector('.tk-go').textContent='شوفها ←';$('hnoRing').classList.add('hide');ui('خطأ','تعذّرت المعالجة');
     $('hnoErr3').textContent='جرّب طريقة أخرى أو ملفاً أصغر. ملفات 4K الطويلة قد تتجاوز ذاكرة المتصفح على الجوال.';console.error(e);
   }
 });
-$('hnoCancel').addEventListener('click',function(){cancelled=true;clearInterval(tick);try{ff&&ff.terminate()}catch(e){}loaded=false;step(2)});
+$('hnoCancel').addEventListener('click',function(){cancelled=true;$('hnoTicker').classList.remove('off');$('hnoTicker').querySelector('.tk-go').textContent='شوفها ←';clearInterval(tick);try{ff&&ff.terminate()}catch(e){}loaded=false;step(2)});
 $('hnoAgain').addEventListener('click',function(){file=null;$('hnoFileBox').innerHTML='';$('hnoFile').value='';$('hnoNext1').disabled=true;step(1)});
 
 root.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',function(){$(b.dataset.close).classList.add('hide')})});
