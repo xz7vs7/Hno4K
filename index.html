@@ -143,6 +143,10 @@
 #hno4k .gtip{font-size:12px;color:var(--mute);text-align:center;margin-top:8px!important}
 #hno4k .gurl{direction:ltr;text-align:center;font-size:13px;color:var(--p3);margin-top:8px!important;user-select:all;-webkit-user-select:all}
 #hno4k #hnoCopy.ok{border-color:#22c55e;color:#4ade80}
+#hno4k .opt em{display:inline-block;white-space:nowrap}
+#hno4k .opt.rec em{display:table;margin:6px 0 2px;font-size:12px;padding:2px 10px;background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#2e1065;font-weight:600}
+#hno4k .opt.rec{border-color:rgba(251,191,36,.45)}
+#hno4k .opt.rec.sel{border-color:#fbbf24;background:rgba(251,191,36,.08);box-shadow:inset 0 0 0 1px rgba(251,191,36,.3)}
 #hno4k .modal{position:fixed;inset:0;background:rgba(6,3,12,.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;padding:16px;z-index:99999}
 #hno4k .modal .card{width:100%;max-width:440px;margin:0}
 #hno4k .x{float:left;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#0f0b17;cursor:pointer;color:var(--ink)}
@@ -320,16 +324,17 @@ var WORKER_URL='https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/umd/814
 var CORE='https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/esm';
 
 var METHODS=[
+ {id:'compat',name:'تجهيز MP4 عالي التوافق',note:'⭐ مقترح للتيك توك',rec:1,desc:'الأنسب لفيديوهات الآيفون: يحوّل المقطع إلى H.264 بدقة 1080p حتى 60 إطاراً مع صوت AAC. أبطأ شوي لكنه يستاهل.',
+  run:function(i){return [['-i',i,'-vf',"scale='if(gt(iw,ih),-2,1080)':'if(gt(iw,ih),1080,-2)'",'-fpsmax','60','-c:v','libx264','-profile:v','high','-preset','veryfast','-crf','17','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart','out.mp4']]}},
  {id:'fps',name:'FPS Method',note:'الأسرع',desc:'تعديل توقيت الإطارات فقط، بدون إعادة ضغط الصورة.',
   run:function(i){return [['-i',i,'-map','0:v:0','-map','0:a?','-c','copy','-video_track_timescale','60000','-movflags','+faststart','out.mp4']]}},
  {id:'ts',name:'720p60 Method',desc:'ينسخ الصورة بدون إعادة ترميز ويغلّفها عبر MPEG-TS ثم MP4.',
   run:function(i){return [['-i',i,'-map','0:v:0','-map','0:a?','-c','copy','-f','mpegts','mid.ts'],['-i','mid.ts','-c','copy','-movflags','+faststart','out.mp4']]}},
  {id:'hq',name:'ضغط بجودة عالية',note:'أبطأ',desc:'ينتج ملف H.264 MP4 أخف مع الحفاظ على الدقة وتوقيت الإطارات.',
-  run:function(i){return [['-i',i,'-c:v','libx264','-preset','veryfast','-crf','18','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart','out.mp4']]}},
- {id:'compat',name:'تجهيز MP4 عالي التوافق',note:'أبطأ',desc:'يعيد ترميز المقطع إلى H.264 بدقة 1080p حتى 60 إطاراً في الثانية، مع صوت AAC.',
-  run:function(i){return [['-i',i,'-vf',"scale='if(gt(iw,ih),-2,1080)':'if(gt(iw,ih),1080,-2)'",'-fpsmax','60','-c:v','libx264','-profile:v','high','-preset','veryfast','-crf','17','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-ar','48000','-movflags','+faststart','out.mp4']]}}
+  run:function(i){return [['-i',i,'-c:v','libx264','-preset','veryfast','-crf','18','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart','out.mp4']]}}
+
 ];
-$('hnoOpts').innerHTML=METHODS.map(function(m,k){return '<label class="opt'+(k?'':' sel')+'"><input type="radio" name="hnoM" value="'+m.id+'"'+(k?'':' checked')+'><div><strong>'+m.name+(m.note?'<em>'+m.note+'</em>':'')+'</strong><span>'+m.desc+'</span></div></label>'}).join('');
+$('hnoOpts').innerHTML=METHODS.map(function(m,k){return '<label class="opt'+(k?'':' sel')+(m.rec?' rec':'')+'"><input type="radio" name="hnoM" value="'+m.id+'"'+(k?'':' checked')+'><div><strong>'+m.name+(m.note?'<em>'+m.note+'</em>':'')+'</strong><span>'+m.desc+'</span></div></label>'}).join('');
 $('hnoOpts').addEventListener('change',function(){root.querySelectorAll('.opt').forEach(function(o){o.classList.toggle('sel',o.querySelector('input').checked)})});
 
 var file=null,outURL=null,ff=null,loaded=false,tick=null,cancelled=false;
