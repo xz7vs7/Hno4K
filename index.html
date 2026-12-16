@@ -197,6 +197,13 @@
 #hno4k .sum b{width:100%;text-align:center;color:#fff;font-size:15px;font-weight:600}
 #hno4k .sum.fast{border-color:rgba(52,211,153,.5)}
 #hno4k .sum.fast b{color:#6ee7b7}
+#hno4k .frs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#hno4k .frs button{padding:10px 4px;border-radius:14px;border:1px solid var(--line);background:#0f0b17;color:var(--ink);cursor:pointer;font:inherit}
+#hno4k .frs b{display:block;font-size:13.5px;font-weight:600}
+#hno4k .frs span{font-size:11px;color:var(--mute)}
+#hno4k .frs button.on{background:var(--grad);border-color:transparent}
+#hno4k .frs button.on span{color:#ede9fe}
+#hno4k .frd{font-size:12.5px;color:var(--mute);margin:8px 4px 0!important;line-height:1.7}
 #hno4k .modal{position:fixed;inset:0;background:rgba(6,3,12,.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;padding:16px;z-index:99999}
 #hno4k .modal .card{width:100%;max-width:440px;margin:0}
 #hno4k .x{float:left;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#0f0b17;cursor:pointer;color:var(--ink)}
@@ -261,6 +268,15 @@
         <div class="smart" id="hnoSmart"></div>
         <p class="tgh">اختر مستوى الجودة</p>
         <div id="hnoQ"></div>
+        <div id="hnoFrBox" class="hide">
+          <p class="tgh">الفريمات 🎞️</p>
+          <div class="frs" id="hnoFr">
+            <button type="button" data-f="0"><b>الأصلي</b><span id="hnoFr0">30 فريم</span></button>
+            <button type="button" data-f="1"><b>60 فريم</b><span>سريع · دمج</span></button>
+            <button type="button" data-f="2"><b>60 فريم ناعم</b><span>ذكي · أبطأ بكثير</span></button>
+          </div>
+          <p class="frd" id="hnoFrD"></p>
+        </div>
         <p class="auto" id="hnoAuto"></p>
         <div class="sum" id="hnoSum"></div>
       </div>
@@ -428,7 +444,10 @@ var Q=[
  {id:1,n:'سلس — ضد التقطيع',tag:'⚡ إذا المقطع ثقيل',d:'لو المقطع يقطّع أو يتأخر يفتح في تيك توك — جودة ممتازة وتشغيل أخف.',cap:8000},
  {id:2,n:'ضغط متوسط',d:'للمقاطع الطويلة — توازن بين الجودة والحجم.',cap:5000},
  {id:3,n:'ضغط قوي',d:'أصغر حجم — للمقاطع الكبيرة جداً أو إذا الرفع فشل.',cap:3000}];
-var WEB_LIMIT=500e6,qsel=0;
+var WEB_LIMIT=500e6,qsel=0,fsel=0;
+var FRD=['نخلي الفريمات زي ما هي.','نرفع لـ 60 بدمج كل إطارين — أنعم شوي، وممكن تشوف ظل خفيف في الحركة السريعة.','نرسم إطارات جديدة بين الإطارات بتحليل الحركة — أنعم بوضوح، لكن المعالجة تاخذ وقت طويل على الجوال. خلّ الصفحة مفتوحة.'];
+function pickFr(n){fsel=n;root.querySelectorAll('#hnoFr button').forEach(function(b){b.classList.toggle('on',+b.dataset.f===n)});$('hnoFrD').textContent=FRD[n];if(info)updateSum()}
+root.querySelectorAll('#hnoFr button').forEach(function(b){b.addEventListener('click',function(){pickFr(+b.dataset.f)})});
 $('hnoNext1').addEventListener('click',async function(){
   step(2);$('hnoAnalysis').classList.add('hide');$('hnoAnalyzing').classList.remove('hide');$('hnoStart').disabled=true;$('hnoErr2').textContent='';
   P={bar:'hnoABar',pct:'hnoAPct'};setProg('0%','');
@@ -463,8 +482,6 @@ function renderAnalysis(){
   $('hnoInfo2').innerHTML=cells.map(function(c){return '<div class="'+(c[2]?'ok':'warn')+'"><b>'+esc(c[1])+'</b><span>'+c[0]+'</span></div>'}).join('');
   var sc=score(i);$('hnoScore').style.setProperty('--p',sc);$('hnoScoreN').textContent=sc;
   $('hnoScoreT').textContent=sc>=85?'مقطعك ممتاز 🔥':sc>=60?'جيد — بنحسّنه في التجهيز':'يحتاج تجهيز قبل الرفع';
-  var after=Object.assign({},i,{codec:'h264',fps:i.fps>61?60:i.fps}),a=score(after);
-  $('hnoAfter').textContent=a>sc?'بعد التجهيز: '+a+'/100 ↑':'';
   // auto fixes always applied
   var auto=['تحويل إلى H.264'];if(short>1080)auto.push('تصغير لـ 1080p');if(i.fps>61)auto.push('تثبيت 60 فريم');auto.push('صوت AAC');
   $('hnoAuto').innerHTML='⚙️ يتطبق تلقائياً: '+auto.map(function(x){return '<b>'+x+'</b>'}).join(' · ');
@@ -473,28 +490,35 @@ function renderAnalysis(){
   if(i.codec==='hevc')tips.push('مقطعك <b>HEVC</b> — بنحوّله لـ <b>H.264</b> اللي يتعامل معه تيك توك أفضل.');
   if(short>1080)tips.push('مقطعك <b>'+short+'p</b> — تيك توك يعرض لحد <b>1080p</b>، فبنصغّره بأعلى جودة بدل ما يصغّره تيك توك.');
   if(i.fps>61)tips.push('مقطعك <b>'+Math.round(i.fps)+' فريم</b> — تيك توك يعرض لحد <b>60</b>، فبنثبّته على 60.');
-  if(i.fps&&i.fps<50)tips.push('مقطعك '+Math.round(i.fps)+' فريم — للنعومة صدّره من CapCut بـ 60.');
+  if(i.fps&&i.fps<50)tips.push('مقطعك <b>'+Math.round(i.fps)+' فريم</b> — تقدر ترفعه لـ <b>60</b> من خيار الفريمات تحت، أو صدّره من CapCut بـ 60 للأفضل.');
   if(short&&short<1080)tips.push('دقته أقل من 1080p — صدّره بدقة أعلى لو تقدر.');
   if(i.hdr)tips.push('المقطع HDR — ممكن تطلع ألوانه باهتة. طفّ "فيديو HDR" من إعدادات الكاميرا.');
   qsel=file.size>=WEB_LIMIT*1.6?3:file.size>=WEB_LIMIT*.9?2:0;
   if(qsel)tips.push('حجم مقطعك كبير — اخترنا لك <b>'+Q[qsel].n+'</b> عشان يقبله موقع تيك توك.');
   if(!tips.length)tips.push('مقطعك ممتاز — بنجهّزه بـ <b>جودة عالية</b> بصيغة تيك توك.');
   $('hnoSmart').innerHTML='<p class="sk">🧠 التوصية الذكية</p><ul>'+tips.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>';
+  var low=i.fps&&i.fps<50;$('hnoFrBox').classList.toggle('hide',!low);$('hnoFr0').textContent=Math.round(i.fps||30)+' فريم';pickFr(0);
   $('hnoQ').innerHTML=Q.map(function(q){var e=est(q);return '<label class="opt'+(q.id===0?' rec':'')+(q.id===qsel?' sel':'')+'"><input type="radio" name="hnoQ" value="'+q.id+'"'+(q.id===qsel?' checked':'')+'><div><strong>'+q.n+'</strong>'+(q.tag?'<em class="qt">'+q.tag+'</em>':'')+'<span>'+q.d+'</span><small class="qe">الحجم المتوقع ≈ <bdi>'+(e?size(e):'—')+'</bdi></small></div></label>'}).join('');
   $('hnoAnalyzing').classList.add('hide');$('hnoAnalysis').classList.remove('hide');$('hnoStart').disabled=false;updateSum();
 }
 $('hnoQ').addEventListener('change',function(){qsel=+root.querySelector('input[name=hnoQ]:checked').value;root.querySelectorAll('#hnoQ .opt').forEach(function(o){o.classList.toggle('sel',o.querySelector('input').checked)});updateSum()});
 function updateSum(){
-  var q=Q[qsel],e=est(q),d=info.dur||0;
-  $('hnoSum').innerHTML='<b>'+q.n+'</b><span>من <bdi>'+size(file.size)+'</bdi> إلى ≈ <bdi>'+(e?size(e):'—')+'</bdi></span><span>الوقت: تقريباً '+(d?Math.max(1,Math.round(d*2/60))+'–'+Math.max(2,Math.round(d*5/60))+' دقيقة':'دقايق')+'</span>';
+  var q=Q[qsel],e=est(q),d=info.dur||0,m=[1,1.6,7][fsel],up=fsel>0;
+  if(up)e=e*1.25;
+  var lo=Math.max(1,Math.round(d*2*m/60)),hi=Math.max(2,Math.round(d*5*m/60));
+  $('hnoSum').innerHTML='<b>'+q.n+(up?' · 60 فريم':'')+'</b><span>من <bdi>'+size(file.size)+'</bdi> إلى ≈ <bdi>'+(e?size(e):'—')+'</bdi></span><span>الوقت: تقريباً '+(d?lo+'–'+hi+' دقيقة':'دقايق')+'</span>';
+  var after=Object.assign({},info,{codec:'h264',fps:info.fps>61||up?60:info.fps});
+  var a=score(after),b=score(info);$('hnoAfter').textContent=a>b?'بعد التجهيز: '+a+'/100 ↑':'';
 }
 function buildArgs(){
   var i=info,q=Q[qsel],short=Math.min(i.w,i.h),vf=[];
   if(short>1080)vf.push("scale='if(gt(iw,ih),-2,1080)':'if(gt(iw,ih),1080,-2)':flags=lanczos");
   if(i.fps>61)vf.push('fps=60');
+  if(fsel===1)vf.push('framerate=fps=60');
+  if(fsel===2)vf.push('minterpolate=fps=60:mi_mode=mci:mc_mode=obmc:me_mode=bidir:vsbmc=0');
   var a=['-i',inName,'-map','0:v:0','-map','0:a?'];if(vf.length)a.push('-vf',vf.join(','));
   a.push('-c:v','libx264','-profile:v','high','-preset','veryfast','-pix_fmt','yuv420p');
-  var fr=Math.round(Math.min(i.fps||30,60))||30,v=outV(q);
+  var fr=fsel?60:(Math.round(Math.min(i.fps||30,60))||30),v=outV(q);
   a.push('-g',String(fr*2),'-keyint_min',String(fr),'-level:v','4.2');
   if(q.id===0)a.push('-crf','17','-maxrate',q.cap+'k','-bufsize',(q.cap*2)+'k');
   else a.push('-b:v',v+'k','-maxrate',Math.round(v*1.15)+'k','-bufsize',(v*2)+'k');
@@ -513,7 +537,7 @@ $('hnoStart').addEventListener('click',async function(){
   var t0=Date.now();clearInterval(tick);
   tick=setInterval(function(){var s=(Date.now()-t0)/1000|0;$('hnoTimer').textContent=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},500);
   try{
-    ui('معالجة','تجهيز — '+q.n);
+    ui('معالجة','تجهيز — '+q.n+(fsel?' · 60 فريم':''));
     var code=await ff.exec(buildArgs());if(cancelled)return;if(code!==0)throw new Error('ffmpeg '+code);
     var data=await ff.readFile('out.mp4');try{await ff.deleteFile('out.mp4')}catch(e){}
     if(outURL)URL.revokeObjectURL(outURL);
